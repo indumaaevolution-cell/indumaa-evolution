@@ -1,0 +1,123 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+
+const mediaItems = [
+  {
+    id: 1,
+    src: "/aw2.jpeg",
+    alt: "Property Bhaskar - प्रॉपर्टी भास्कर news article",
+    label: "Property Bhaskar",
+    tag: "Press",
+  },
+  {
+    id: 2,
+    src: "/aw3.jpeg",
+    alt: "Dainik Bhaskar - Manish Singh real estate article",
+    label: "Dainik Bhaskar, Noida",
+    tag: "Press",
+  },
+  {
+    id: 3,
+    src: "/aw4.jpeg",
+    alt: "Jewar airport industrial infra - Manish Singh",
+    label: "Jewar Airport Coverage",
+    tag: "Media",
+  },
+  {
+    id: 4,
+    src: "/aw5.jpeg",
+    alt: "Certificate of Recognition - Startup India",
+    label: "Startup India Recognition",
+    tag: "Certificate",
+  },
+  {
+    id: 5,
+    src: "/aw6.jpeg",
+    alt: "GST Registration Certificate",
+    label: "GST Registration",
+    tag: "Certificate",
+  },
+  {
+    id: 6,
+    src: "/ab5.jpeg",
+    alt: "Additional media coverage",
+    label: "Media Coverage",
+    tag: "Media",
+  },
+];
+
+const tagColors: Record<string, string> = {
+  Press: "bg-blue-500/20 text-blue-300",
+  Media: "bg-purple-500/20 text-purple-300",
+  Certificate: "bg-[#c8a96e]/20 text-[#c8a96e]",
+};
+
+export default function MediaSection() {
+  const [lightbox, setLightbox] = useState<string | null>(null);
+
+  return (
+    <section className="w-full bg-[#1a1a2e] pb-16 px-6">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {mediaItems.map((item) => (
+          <div
+            key={item.id}
+            className="group relative rounded-xl overflow-hidden shadow-lg cursor-pointer bg-white/5"
+            onClick={() => setLightbox(item.src)}
+          >
+            {/* Fixed aspect ratio — equal boxes, no cropping */}
+            <div className="relative w-full" style={{ paddingBottom: "75%" }}>
+              <Image
+                src={item.src}
+                alt={item.alt}
+                fill
+                style={{ objectFit: "contain", padding: "10px" }}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                className="group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            {/* Hover overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+              <div className="flex items-center justify-between">
+                <p className="text-white text-xs font-semibold">{item.label}</p>
+                <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${tagColors[item.tag]}`}>
+                  {item.tag}
+                </span>
+              </div>
+            </div>
+            {/* Border */}
+            <div className="absolute inset-0 rounded-xl ring-1 ring-white/10 group-hover:ring-[#b5245a]/50 transition-all duration-300 pointer-events-none" />
+          </div>
+        ))}
+      </div>
+
+      {/* Lightbox */}
+      {lightbox && (
+        <div
+          className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-6"
+          onClick={() => setLightbox(null)}
+        >
+          <div
+            className="relative max-w-3xl w-full max-h-[90vh]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Image
+              src={lightbox}
+              alt="Media"
+              width={900}
+              height={700}
+              className="w-full h-auto object-contain rounded-xl shadow-2xl"
+            />
+            <button
+              onClick={() => setLightbox(null)}
+              className="absolute -top-4 -right-4 w-9 h-9 bg-[#b5245a] rounded-full text-white flex items-center justify-center hover:bg-white hover:text-[#b5245a] transition-colors text-lg font-bold"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
