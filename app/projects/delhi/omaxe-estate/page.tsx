@@ -240,7 +240,7 @@ export default function OmaxeEstatePage() {
     <main className="bg-white min-h-screen">
 
       {/* ══ 1. HERO ══════════════════════════════════════════════════════════════ */}
-      <div className="relative w-full overflow-hidden" style={{ height: 420 }}>
+      <div className="relative w-full overflow-hidden h-48 sm:h-72 md:h-[420px]">
         <Image
           src="/image copy 15.png"
           alt="Omaxe Estate – Delhi"
@@ -268,7 +268,7 @@ export default function OmaxeEstatePage() {
           <h2 className="text-white text-3xl font-light text-center mb-10 tracking-wide">
             Floor Plan &amp; Prices
           </h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
             {floorPlans.map((plan) => (
               <div
                 key={plan.name}
@@ -300,7 +300,7 @@ export default function OmaxeEstatePage() {
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row gap-8 items-stretch">
 
           {/* Slider */}
-          <div className="relative flex-1 rounded-2xl overflow-hidden shadow-md" style={{ minHeight: 340 }}>
+          <div className="relative flex-1 rounded-2xl overflow-hidden shadow-md min-h-[260px] md:min-h-[340px]">
             <Image
               src={sliderImages[slide]}
               alt={`Omaxe Estate ${slide + 1}`}
@@ -377,7 +377,7 @@ export default function OmaxeEstatePage() {
               <h2 className="text-2xl font-bold text-gray-800">Room Amenities</h2>
               <div className="w-10 h-0.5 bg-[#8b1a4a]" />
             </div>
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
               {amenities.map((a) => (
                 <div
                   key={a}

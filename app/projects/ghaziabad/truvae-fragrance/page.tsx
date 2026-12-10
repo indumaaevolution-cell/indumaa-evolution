@@ -233,7 +233,7 @@ export default function TruvaFragrancePage() {
     <main className="bg-white min-h-screen">
 
       {/* ══ 1. HERO ══════════════════════════════════════════════════════════════ */}
-      <div className="relative w-full overflow-hidden" style={{ height: 420 }}>
+      <div className="relative w-full overflow-hidden h-48 sm:h-72 md:h-[420px]">
         <Image
           src="/image copy 15.png"
           alt="Truvae Fragrance – Ghaziabad"
@@ -260,7 +260,7 @@ export default function TruvaFragrancePage() {
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row gap-8 items-stretch">
 
           {/* Slider */}
-          <div className="relative flex-1 rounded-2xl overflow-hidden shadow-md" style={{ minHeight: 340 }}>
+          <div className="relative flex-1 rounded-2xl overflow-hidden shadow-md min-h-[260px] md:min-h-[340px]">
             <Image
               src={sliderImages[slide]}
               alt={`Truvae Fragrance ${slide + 1}`}
@@ -326,10 +326,10 @@ export default function TruvaFragrancePage() {
             </h2>
             <h3 className="text-[#8b1a4a] text-xl font-light mb-6">Overview of the locality</h3>
 
-            <div className="flex gap-5 items-start mb-10">
+            <div className="flex gap-3 md:gap-5 items-start mb-10">
               <span
-                className="text-[#8b1a4a] font-serif font-bold leading-none shrink-0"
-                style={{ fontSize: 80, lineHeight: 0.85 }}
+                className="text-[#8b1a4a] font-serif font-bold leading-none shrink-0 hidden sm:block"
+                style={{ fontSize: 60, lineHeight: 0.85 }}
               >
                 T
               </span>
@@ -396,7 +396,7 @@ export default function TruvaFragrancePage() {
               <h2 className="text-2xl font-bold text-gray-800">Room Amenities</h2>
               <div className="w-10 h-0.5 bg-[#8b1a4a]" />
             </div>
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
               {amenities.map((a) => (
                 <div
                   key={a}

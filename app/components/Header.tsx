@@ -91,7 +91,7 @@ const navItems: NavItem[] = [
       {
         label: "GHAZIABAD", href: "/projects/ghaziabad",
         subChildren: [
-          { label: "TRUVAE FRAGRANCE", href: "/projects/ghaziabad/truvae-fragrance" }, 
+          { label: "TRUVAE FRAGRANCE", href: "/projects/ghaziabad/truvae-fragrance" },
         ],
       },
       {
@@ -140,17 +140,133 @@ const navItems: NavItem[] = [
   },
 ];
 
+// ── Chevron icon ──────────────────────────────────────────────────────────────
+function ChevronDown({ open }: { open: boolean }) {
+  return (
+    <svg
+      width="14" height="14" fill="none" viewBox="0 0 24 24"
+      className={`transition-transform duration-200 shrink-0 ${open ? "rotate-180" : ""}`}
+    >
+      <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function ChevronRight() {
+  return (
+    <svg width="10" height="10" fill="none" viewBox="0 0 24 24" className="shrink-0">
+      <path d="M9 18l6-6-6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+// ── Mobile accordion item ─────────────────────────────────────────────────────
+function MobileNavItem({
+  item,
+  closeMenu,
+}: {
+  item: NavItem;
+  closeMenu: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [openSub, setOpenSub] = useState<string | null>(null);
+
+  if (!item.hasDropdown) {
+    return (
+      <Link
+        href={item.href}
+        onClick={closeMenu}
+        className="flex items-center px-5 py-2.5 text-xs font-bold text-gray-800 border-b border-gray-100 hover:bg-pink-50 hover:text-[#b5245a] transition-colors uppercase tracking-wide"
+      >
+        {item.label}
+      </Link>
+    );
+  }
+
+  return (
+    <div className="border-b border-gray-100">
+      {/* Level-1 toggle */}
+      <button
+        onClick={() => setOpen((v) => !v)}
+        className="w-full flex items-center justify-between px-5 py-2.5 text-xs font-bold text-gray-800 hover:bg-pink-50 hover:text-[#b5245a] transition-colors uppercase tracking-wide"
+      >
+        {item.label}
+        <ChevronDown open={open} />
+      </button>
+
+      {open && (
+        <div className="bg-gray-50">
+          {item.children?.map((child) => {
+            const hasSub = !!(child.subChildren && child.subChildren.length > 0);
+            const subOpen = openSub === child.label;
+
+            if (!hasSub) {
+              return (
+                <Link
+                  key={child.label}
+                  href={child.href}
+                  onClick={closeMenu}
+                  className="flex items-center gap-2 pl-9 pr-5 py-2 text-[11px] font-semibold text-gray-600 hover:text-[#b5245a] hover:bg-pink-50 transition-colors border-t border-gray-100 uppercase tracking-wide"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#b5245a] shrink-0" />
+                  {child.label}
+                </Link>
+              );
+            }
+
+            return (
+              <div key={child.label} className="border-t border-gray-100">
+                {/* Level-2 toggle */}
+                <button
+                  onClick={() => setOpenSub(subOpen ? null : child.label)}
+                  className="w-full flex items-center justify-between pl-9 pr-5 py-2 text-[11px] font-semibold text-gray-600 hover:text-[#b5245a] hover:bg-pink-50 transition-colors uppercase tracking-wide"
+                >
+                  <span className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#b5245a] shrink-0" />
+                    {child.label}
+                  </span>
+                  <ChevronDown open={subOpen} />
+                </button>
+
+                {subOpen && (
+                  <div className="bg-white">
+                    {child.subChildren!.map((sub) => (
+                      <Link
+                        key={sub.label}
+                        href={sub.href}
+                        onClick={closeMenu}
+                        className="flex items-center gap-2 pl-14 pr-5 py-1.5 text-[11px] text-gray-500 hover:text-[#b5245a] hover:bg-pink-50 transition-colors border-t border-gray-100 uppercase tracking-wide"
+                      >
+                        <ChevronRight />
+                        {sub.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ── Main Header ───────────────────────────────────────────────────────────────
 export default function Header() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [openSubMenu, setOpenSubMenu] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  const closeMenu = () => setMobileMenuOpen(false);
+
   return (
     <header className="w-full font-sans sticky top-0 z-50 shadow-md">
-      {/* Top Bar */}
+
+      {/* ── Top Bar ── */}
       <div className="bg-[#2b2b2b] text-white text-sm px-4 py-2">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
-          {/* Left — call + email (hidden on small screens) */}
+          {/* Left */}
           <div className="hidden sm:flex items-center gap-4 flex-wrap">
             <span className="flex items-center gap-1.5">
               <span className="text-[#b5245a] font-semibold uppercase text-xs tracking-wider">CALL:</span>
@@ -161,13 +277,11 @@ export default function Header() {
               <a href="mailto:info@indumaaevolution.com" className="hover:text-gray-300 transition-colors text-xs">INFO@INDUMAAEVOLUTION.COM</a>
             </span>
           </div>
-          {/* Mobile — only call */}
           <div className="flex sm:hidden items-center gap-1.5">
             <span className="text-[#b5245a] font-semibold uppercase text-xs tracking-wider">CALL:</span>
             <a href="tel:+919990347428" className="hover:text-gray-300 transition-colors text-xs">+91 9990347428</a>
           </div>
-
-          {/* Right — social + rating */}
+          {/* Right */}
           <div className="flex items-center gap-3">
             <div className="hidden sm:flex items-center gap-2">
               {socialLinks.map((s) => (
@@ -185,8 +299,10 @@ export default function Header() {
                 </div>
                 <span className="text-xs text-gray-300 mt-0.5">Indumaa Evolution Pvt Ltd</span>
               </div>
-              <div className="w-9 h-9 flex items-center justify-center text-white font-bold text-base"
-                style={{ background: "#b5245a", clipPath: "polygon(0 0, 100% 0, 100% 75%, 50% 100%, 0 75%)" }}>
+              <div
+                className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-white font-bold text-sm"
+                style={{ background: "#b5245a", clipPath: "polygon(0 0, 100% 0, 100% 75%, 50% 100%, 0 75%)" }}
+              >
                 5
               </div>
             </div>
@@ -194,16 +310,24 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Main Nav Bar */}
-      <nav className="bg-white shadow-sm border-b border-gray-200 py-3 relative">
-        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-          {/* Logo */}
+      {/* ── Main Nav Bar ── */}
+      <nav className="bg-white shadow-sm border-b border-gray-200 py-2 relative">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 flex items-center justify-between">
+
+          {/* Logo — smaller on mobile */}
           <Link href="/" className="flex items-center shrink-0">
-            <Image src="/logo1.png" alt="Indumaa Evolution" width={180} height={60} priority className="h-14 w-auto object-contain" />
+            <Image
+              src="/logo1.png"
+              alt="Indumaa Evolution"
+              width={160}
+              height={52}
+              priority
+              className="h-10 sm:h-12 lg:h-14 w-auto object-contain"
+            />
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center gap-1"> 
+          <div className="hidden lg:flex items-center gap-1">
             {navItems.map((item) => (
               <div
                 key={item.label}
@@ -215,7 +339,6 @@ export default function Header() {
                   <button
                     onClick={() => { setOpenDropdown(openDropdown === item.label ? null : item.label); setOpenSubMenu(null); }}
                     className="flex items-center gap-1 text-[13px] font-semibold text-gray-700 hover:text-[#b5245a] hover:bg-[#b5245a]/5 transition-all duration-200 px-3 py-2 rounded-md bg-transparent border-none cursor-pointer"
-                    style={{ fontFamily: "var(--font-lexend)" }}
                   >
                     {item.label}
                     <svg width="10" height="10" viewBox="0 0 10 10" className="mt-0.5">
@@ -226,7 +349,6 @@ export default function Header() {
                   <Link
                     href={item.href}
                     className="flex items-center gap-1 text-[13px] font-semibold text-gray-700 hover:text-[#b5245a] hover:bg-[#b5245a]/5 transition-all duration-200 px-3 py-2 rounded-md relative group"
-                    style={{ fontFamily: "var(--font-lexend)" }}
                   >
                     {item.label}
                     <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-[#b5245a] scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left rounded-full" />
@@ -235,7 +357,7 @@ export default function Header() {
 
                 {/* Level-1 Dropdown */}
                 {item.hasDropdown && openDropdown === item.label && (
-                  <div className="absolute top-full left-0 mt-1 w-52 bg-white shadow-xl border border-gray-100 z-50 rounded-lg py-1">
+                  <div className="absolute top-full left-0 mt-1 w-56 bg-white shadow-xl border border-gray-100 z-50 rounded-lg py-1">
                     {item.children?.map((child) => (
                       <div
                         key={child.label}
@@ -245,12 +367,11 @@ export default function Header() {
                       >
                         <Link
                           href={child.href}
-                          className={`flex items-center justify-between px-4 py-2 text-xs font-semibold uppercase tracking-wide transition-colors border-b border-gray-50 last:border-0 ${
+                          className={`flex items-center justify-between px-4 py-2.5 text-xs font-semibold uppercase tracking-wide transition-colors border-b border-gray-50 last:border-0 ${
                             openSubMenu === child.label
                               ? "bg-[#b5245a] text-white"
                               : "text-gray-700 hover:bg-[#b5245a] hover:text-white"
                           }`}
-                          style={{ fontFamily: "var(--font-lexend)" }} 
                         >
                           {child.label}
                           {child.subChildren && child.subChildren.length > 0 && (
@@ -259,16 +380,14 @@ export default function Header() {
                             </svg>
                           )}
                         </Link>
-
                         {/* Level-2 Sub-dropdown */}
                         {child.subChildren && child.subChildren.length > 0 && openSubMenu === child.label && (
-                          <div className="absolute left-full top-0 w-48 bg-white shadow-xl border border-gray-100 z-50 rounded-lg py-1 ml-1">
+                          <div className="absolute left-full top-0 w-52 bg-white shadow-xl border border-gray-100 z-50 rounded-lg py-1 ml-1">
                             {child.subChildren.map((sub) => (
                               <Link
                                 key={sub.label}
                                 href={sub.href}
-                                className="block px-4 py-2 text-xs font-semibold uppercase tracking-wide text-gray-700 hover:bg-[#b5245a] hover:text-white transition-colors border-b border-gray-50 last:border-0"
-                                style={{ fontFamily: "var(--font-lexend)" }}
+                                className="block px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-gray-700 hover:bg-[#b5245a] hover:text-white transition-colors border-b border-gray-50 last:border-0"
                               >
                                 {sub.label}
                               </Link>
@@ -283,44 +402,39 @@ export default function Header() {
             ))}
           </div>
 
-          {/* Connect Now */}
-          <Link href="/contact" className="hidden lg:flex items-center justify-center bg-[#b5245a] text-white font-bold text-sm px-7 py-4 hover:bg-[#8f1a46] transition-colors tracking-wider uppercase">
+          {/* Connect Now — desktop */}
+          <Link
+            href="/contact"
+            className="hidden lg:flex items-center justify-center bg-[#b5245a] text-white font-bold text-sm px-6 py-3 hover:bg-[#8f1a46] transition-colors tracking-wider uppercase"
+          >
             CONNECT NOW
           </Link>
 
-          {/* Mobile Hamburger */}
-          <button className="lg:hidden flex flex-col gap-1.5 p-2" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label="Toggle menu">
-            <span className={`block w-6 h-0.5 bg-gray-700 transition-transform ${mobileMenuOpen ? "rotate-45 translate-y-2" : ""}`} />
-            <span className={`block w-6 h-0.5 bg-gray-700 transition-opacity ${mobileMenuOpen ? "opacity-0" : ""}`} />
-            <span className={`block w-6 h-0.5 bg-gray-700 transition-transform ${mobileMenuOpen ? "-rotate-45 -translate-y-2" : ""}`} />
+          {/* Hamburger — mobile */}
+          <button
+            className="lg:hidden flex flex-col justify-center gap-[5px] p-2 rounded"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            aria-label="Toggle menu"
+          >
+            <span className={`block w-6 h-0.5 bg-gray-700 transition-all duration-300 ${mobileMenuOpen ? "rotate-45 translate-y-[7px]" : ""}`} />
+            <span className={`block w-6 h-0.5 bg-gray-700 transition-all duration-300 ${mobileMenuOpen ? "opacity-0" : ""}`} />
+            <span className={`block w-6 h-0.5 bg-gray-700 transition-all duration-300 ${mobileMenuOpen ? "-rotate-45 -translate-y-[7px]" : ""}`} />
           </button>
         </div>
       </nav>
 
-      {/* Mobile Menu */}
+      {/* ── Mobile Menu (accordion) ── */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-gray-200 shadow-md">
+        <div className="lg:hidden bg-white border-b border-gray-200 shadow-lg max-h-[80vh] overflow-y-auto">
           {navItems.map((item) => (
-            <div key={item.label}>
-              <Link href={item.href} className="block px-6 py-3 text-sm font-semibold text-gray-700 hover:text-[#b5245a] hover:bg-gray-50 transition-colors border-b border-gray-100" onClick={() => setMobileMenuOpen(false)}>
-                {item.label}
-              </Link>
-              {item.children?.map((child) => (
-                <div key={child.label}>
-                  <Link href={child.href} className="block pl-10 pr-6 py-2 text-xs font-semibold text-gray-600 hover:text-[#b5245a] hover:bg-gray-50 transition-colors border-b border-gray-100 uppercase tracking-wide" onClick={() => setMobileMenuOpen(false)}>
-                    {child.label}
-                  </Link>
-                  {child.subChildren?.map((sub) => (
-                    <Link key={sub.label} href={sub.href} className="block pl-16 pr-6 py-2 text-xs text-gray-500 hover:text-[#b5245a] hover:bg-gray-50 transition-colors border-b border-gray-100 uppercase tracking-wide" onClick={() => setMobileMenuOpen(false)}>
-                      {sub.label}
-                    </Link>
-                  ))}
-                </div>
-              ))}
-            </div>
+            <MobileNavItem key={item.label} item={item} closeMenu={closeMenu} />
           ))}
-          <div className="p-4">
-            <Link href="/contact" className="block text-center bg-[#b5245a] text-white font-bold text-sm py-3 hover:bg-[#8f1a46] transition-colors tracking-wider uppercase" onClick={() => setMobileMenuOpen(false)}>
+          <div className="p-4 border-t border-gray-100">
+            <Link
+              href="/contact"
+              onClick={closeMenu}
+              className="block text-center bg-[#b5245a] text-white font-bold text-sm py-3 hover:bg-[#8f1a46] transition-colors tracking-wider uppercase rounded"
+            >
               CONNECT NOW
             </Link>
           </div>

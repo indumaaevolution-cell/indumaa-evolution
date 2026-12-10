@@ -75,7 +75,7 @@ export default function NoidaCommercialPage() {
     <main className="bg-white min-h-screen">
 
       {/* ── Hero ── */}
-      <div className="relative w-full overflow-hidden" style={{ height: 460 }}>
+      <div className="relative w-full overflow-hidden h-48 sm:h-72 md:h-[460px]">
         <Image
           src="/image copy 7.png"
           alt="Noida Commercial Projects"

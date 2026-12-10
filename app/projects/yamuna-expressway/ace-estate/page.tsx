@@ -190,7 +190,7 @@ function ContactForm() {
     setForm({ ...form, [e.target.name]: e.target.value });
 
   return (
-    <div className="bg-[#1e1b2e] rounded-2xl p-7 flex flex-col gap-4 shadow-xl" style={{ minWidth: 300 }}>
+    <div className="bg-[#1e1b2e] rounded-2xl p-5 md:p-7 flex flex-col gap-4 shadow-xl w-full">
       {/* dots */}
       <div className="flex justify-center gap-1.5 mb-1">
         {[...Array(6)].map((_, i) => (
@@ -234,7 +234,7 @@ export default function AceEstatePage() {
     <main className="bg-white min-h-screen">
 
       {/* ══ 1. HERO ══════════════════════════════════════════════════════════════ */}
-      <div className="relative w-full overflow-hidden" style={{ height: 480 }}>
+      <div className="relative w-full overflow-hidden h-48 sm:h-72 md:h-[480px]">
         <Image
           src="/image copy 15.png"
           alt="ACE Estate – Yamuna Expressway"
@@ -244,9 +244,9 @@ export default function AceEstatePage() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/40" />
         {/* Title overlay */}
-        <div className="absolute bottom-0 left-0 right-0 p-8">
-          <h1 className="text-white text-3xl md:text-4xl font-bold drop-shadow-lg">ACE Estate</h1>
-          <p className="text-white/80 text-sm mt-1 drop-shadow">Sector 22D, Yamuna Expressway, Greater Noida</p>
+        <div className="absolute bottom-0 left-0 right-0 p-4 md:p-8">
+          <h1 className="text-white text-xl md:text-4xl font-bold drop-shadow-lg">ACE Estate</h1>
+          <p className="text-white/80 text-xs md:text-sm mt-1 drop-shadow">Sector 22D, Yamuna Expressway, Greater Noida</p>
         </div>
       </div>
 
@@ -284,7 +284,7 @@ export default function AceEstatePage() {
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row gap-8 items-stretch">
 
           {/* Slider */}
-          <div className="relative flex-1 rounded-2xl overflow-hidden shadow-md" style={{ minHeight: 340 }}>
+          <div className="relative flex-1 rounded-2xl overflow-hidden shadow-md min-h-[260px] md:min-h-[340px]">
             <Image
               src={sliderImages[slide]}
               alt={`ACE Estate ${slide + 1}`}
@@ -341,14 +341,14 @@ export default function AceEstatePage() {
 
           <h3 className="text-gray-500 text-lg font-light mb-6">Overview of the locality</h3>
 
-          <div className="flex gap-5 items-start mb-8">
+          <div className="flex gap-3 md:gap-5 items-start mb-8">
             <span
-              className="text-[#8b1a4a] font-serif font-bold leading-none shrink-0"
-              style={{ fontSize: 80, lineHeight: 0.85 }}
+              className="text-[#8b1a4a] font-serif font-bold leading-none shrink-0 hidden sm:block"
+              style={{ fontSize: 60, lineHeight: 0.85 }}
             >
               A
             </span>
-            <p className="text-gray-600 text-base leading-relaxed">
+            <p className="text-gray-600 text-sm md:text-base leading-relaxed">
               CE Estate, developed by the ACE Group, is a high-end plotted residential township
               located in Sector 22D along the Yamuna Expressway, Greater Noida. Designed for
               discerning buyers who want to build a bespoke home in a well-planned,
@@ -395,7 +395,7 @@ export default function AceEstatePage() {
               <h2 className="text-2xl font-bold text-gray-800">Room Amenities</h2>
               <div className="w-10 h-0.5 bg-[#8b1a4a]" />
             </div>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {amenities.map((a) => (
                 <div
                   key={a.label}

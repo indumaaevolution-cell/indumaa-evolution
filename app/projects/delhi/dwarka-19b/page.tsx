@@ -228,7 +228,7 @@ export default function Dwarka19BPage() {
     <main className="bg-white min-h-screen">
 
       {/* ══ 1. HERO ══════════════════════════════════════════════════════════════ */}
-      <div className="relative w-full overflow-hidden" style={{ height: 400 }}>
+      <div className="relative w-full overflow-hidden h-48 sm:h-72 md:h-[400px]">
         <Image
           src="/image copy 15.png"
           alt="Dwarka Sector 19B – Delhi"
@@ -255,7 +255,7 @@ export default function Dwarka19BPage() {
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row gap-8 items-stretch">
 
           {/* Slider */}
-          <div className="relative flex-1 rounded-2xl overflow-hidden shadow-md" style={{ minHeight: 340 }}>
+          <div className="relative flex-1 rounded-2xl overflow-hidden shadow-md min-h-[260px] md:min-h-[340px]">
             <Image
               src={sliderImages[slide]}
               alt={`Dwarka 19B ${slide + 1}`}
@@ -338,7 +338,7 @@ export default function Dwarka19BPage() {
               <h3 className="text-2xl font-bold text-gray-800">Room Amenities</h3>
               <div className="w-10 h-0.5 bg-[#8b1a4a]" />
             </div>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {amenities.slice(0, 6).map((a) => (
                 <div
                   key={a}
@@ -368,7 +368,7 @@ export default function Dwarka19BPage() {
               <h2 className="text-2xl font-bold text-gray-800">Room Amenities</h2>
               <div className="w-10 h-0.5 bg-[#8b1a4a]" />
             </div>
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
               {amenities.map((a) => (
                 <div
                   key={a}
