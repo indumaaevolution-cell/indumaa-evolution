@@ -7,32 +7,32 @@ const team = [
   {
     name: "Shubhendra Singh",
     role: "Director-Sales",
-    img: "https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=400&q=80",
+    img: "/aw2.jpeg",
   },
   {
     name: "Awadesh Kumar",
     role: "VP-Sales",
-    img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80",
+    img: "/aw2.jpeg",
   },
   {
     name: "Priya Sharma",
     role: "Head-Marketing",
-    img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80",
+    img: "/aw2.jpeg",
   },
   {
     name: "Rahul Verma",
     role: "Sales Manager",
-    img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80",
+    img: "/aw2.jpeg",
   },
   {
     name: "Neha Gupta",
     role: "Client Relations",
-    img: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80",
+    img: "/aw2.jpeg",
   },
   {
     name: "Amit Khanna",
     role: "Property Advisor",
-    img: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80",
+    img: "/aw2.jpeg",
   },
 ];
 

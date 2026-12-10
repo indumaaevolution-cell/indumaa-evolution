@@ -126,7 +126,6 @@ const navItems: NavItem[] = [
     ],
   },
   { label: "CONTACT", href: "/contact" },
-  { label: "BLOG", href: "/blog" },
   {
     label: "ABOUT",
     href: "/about",
