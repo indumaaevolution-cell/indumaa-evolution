@@ -50,7 +50,7 @@ const socialLinks = [
     icon: (
       <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
         <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
-        <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#1a1a2e" stroke="none" />
+        <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#f8f5ed" stroke="none" />
       </svg>
     ),
   },
@@ -73,14 +73,14 @@ export default function Footer() {
   }
 
   return (
-    <footer className="bg-[#1a1a2e] text-white font-sans relative overflow-hidden">
+    <footer className="bg-[#f8f5ed] text-gray-800 font-sans relative overflow-hidden">
       {/* Watermark text */}
       <div
         className="absolute inset-0 flex items-center justify-center pointer-events-none select-none"
         aria-hidden="true"
       >
         <span
-          className="text-[6rem] md:text-[9rem] font-extrabold text-white/[0.04] leading-none tracking-tight text-center"
+          className="text-[6rem] md:text-[9rem] font-extrabold text-gray-800/[0.04] leading-none tracking-tight text-center"
           style={{ whiteSpace: "nowrap" }}
         >
           Indumaa
@@ -91,9 +91,9 @@ export default function Footer() {
 
       {/* Top divider dots */}
       <div className="flex items-center justify-center gap-3 pt-5 pb-2">
-        <span className="w-2 h-2 rounded-full bg-gray-500" />
+        <span className="w-2 h-2 rounded-full bg-gray-400" />
         <span className="w-3 h-3 rounded-full bg-[#b5245a]" />
-        <span className="w-2 h-2 rounded-full bg-gray-500" />
+        <span className="w-2 h-2 rounded-full bg-gray-400" />
       </div>
 
       {/* Main footer grid */}
@@ -101,7 +101,7 @@ export default function Footer() {
         {/* About Us */}
         <div>
           <h3 className="text-[#b5245a] text-xl font-semibold mb-4">About us</h3>
-          <p className="text-gray-300 text-sm leading-relaxed">
+          <p className="text-gray-900 font-bold text-sm leading-relaxed">
             At INDUMAA EVOLUTION PVT. LTD., we bring together a team of highly skilled
             professionals dedicated to delivering world-class real estate solutions. Under the
             visionary leadership of renowned real estate tycoon Mr. Manish Singh, we have
@@ -119,18 +119,18 @@ export default function Footer() {
         {/* Contact Info */}
         <div>
           <h3 className="text-[#b5245a] text-xl font-semibold mb-4">Contact info</h3>
-          <div className="space-y-3 text-sm text-gray-300">
+          <div className="space-y-3 text-sm text-gray-900 font-bold">
             <p>
               Call:{" "}
-              <a href="tel:+919990347428" className="hover:text-white transition-colors">
+              <a href="tel:+919990347428" className="hover:text-gray-900 transition-colors">
                 +91 9990347428
               </a>
             </p>
             <p>
               Email:{" "}
               <a
-                href="mailto:info@indumaevolution.com"
-                className="hover:text-white transition-colors"
+                href="mailto:info@indumaaevolution.com"
+                className="hover:text-gray-900 transition-colors"
               >
                 info@indumaaevolution.com
               </a>
@@ -144,7 +144,7 @@ export default function Footer() {
             </p>
             <Link
               href="/contact"
-              className="inline-block mt-2 text-[#b5245a] text-sm border-b border-dashed border-[#b5245a] pb-0.5 hover:text-white hover:border-white transition-colors"
+              className="inline-block mt-2 text-[#b5245a] text-sm border-b border-dashed border-[#b5245a] pb-0.5 hover:text-gray-900 hover:border-gray-900 transition-colors"
             >
               Get in Touch
             </Link>
@@ -160,7 +160,7 @@ export default function Footer() {
                 <span className="text-[#b5245a] text-xs">&#9654;</span>
                 <Link
                   href={link.href}
-                  className="text-gray-300 text-sm hover:text-[#b5245a] transition-colors"
+                  className="text-gray-900 font-bold text-sm hover:text-[#b5245a] transition-colors"
                 >
                   {link.label}
                 </Link>
@@ -172,11 +172,11 @@ export default function Footer() {
         {/* Subscribe */}
         <div>
           <h3 className="text-[#b5245a] text-xl font-semibold mb-4">Subscribe</h3>
-          <p className="text-gray-300 text-sm leading-relaxed mb-5">
+          <p className="text-gray-900 font-bold text-sm leading-relaxed mb-5">
             Subscribe to receive exclusive updates, offers, insights, and latest announcements.
           </p>
           {sent ? (
-            <p className="text-green-400 text-sm font-medium">
+            <p className="text-green-600 text-sm font-medium">
               Thank you for subscribing!
             </p>
           ) : (
@@ -187,7 +187,7 @@ export default function Footer() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Your Email"
                 required
-                className="flex-1 bg-[#2a2a40] text-white text-sm px-4 py-3 outline-none placeholder-gray-400 border border-[#3a3a55] focus:border-[#b5245a] transition-colors"
+                className="flex-1 bg-white text-gray-800 text-sm px-4 py-3 outline-none placeholder-gray-400 border border-gray-300 focus:border-[#b5245a] transition-colors"
               />
               <button
                 type="submit"
@@ -201,13 +201,13 @@ export default function Footer() {
       </div>
 
       {/* Social Icons Row */}
-      <div className="relative z-10 flex justify-center gap-5 py-5 border-t border-white/10">
+      <div className="relative z-10 flex justify-center gap-5 py-5 border-t border-gray-300">
         {socialLinks.map((s) => (
           <a
             key={s.label}
             href={s.href}
             aria-label={s.label}
-            className="text-gray-300 hover:text-[#b5245a] transition-colors"
+            className="text-[#b5245a] hover:text-[#8f1a46] transition-colors"
           >
             {s.icon}
           </a>
@@ -215,7 +215,7 @@ export default function Footer() {
       </div>
 
       {/* Bottom Bar */}
-      <div className="relative z-10 bg-[#13131f] px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div className="relative z-10 bg-[#ede9df] px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-gray-300">
         {/* Logo */}
         <Link href="/" className="flex items-center shrink-0">
           <Image
@@ -223,19 +223,19 @@ export default function Footer() {
             alt="Indumaa Evolution"
             width={140}
             height={48}
-            className="h-10 w-auto object-contain brightness-0 invert"
+            className="h-10 w-auto object-contain"
           />
         </Link>
 
         {/* Copyright */}
-        <p className="text-gray-400 text-xs text-center">
+        <p className="text-gray-800 font-bold text-xs text-center">
           © INDUMAA EVOLUTION PVT. LTD. 2025 . ALL RIGHTS RESERVED. | DESIGN BY THE CLICKER INDIA
         </p>
 
         {/* Back to top */}
         <button
           onClick={scrollToTop}
-          className="flex items-center gap-1 text-[#b5245a] text-xs font-semibold hover:text-white transition-colors uppercase tracking-wider"
+          className="flex items-center gap-1 text-[#b5245a] text-xs font-semibold hover:text-gray-800 transition-colors uppercase tracking-wider"
         >
           BACK TO TOP
           <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">

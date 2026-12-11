@@ -10,16 +10,16 @@ const socialLinks = [
     icon: (<svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg>),
   },
   {
-    label: "YouTube", href: "#",
-    icon: (<svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" /><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white" /></svg>),
+    label: "X (Twitter)", href: "#",
+    icon: (<svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>),
   },
   {
     label: "Instagram", href: "#",
-    icon: (<svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="white" strokeWidth="1.5" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="white" strokeWidth="2" /></svg>),
+    icon: (<svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>),
   },
   {
-    label: "LinkedIn", href: "#",
-    icon: (<svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>),
+    label: "YouTube", href: "#",
+    icon: (<svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" /><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#2b2b2b" stroke="none" /></svg>),
   },
 ];
 
@@ -284,7 +284,7 @@ export default function Header() {
           <div className="flex items-center gap-3">
             <div className="hidden sm:flex items-center gap-2">
               {socialLinks.map((s) => (
-                <a key={s.label} href={s.href} aria-label={s.label} className="text-white hover:text-gray-300 transition-colors">{s.icon}</a>
+                <a key={s.label} href={s.href} aria-label={s.label} className="text-[#b5245a] hover:text-[#8f1a46] transition-colors">{s.icon}</a>
               ))}
             </div>
             <div className="flex items-center gap-2">
@@ -310,7 +310,7 @@ export default function Header() {
       </div>
 
       {/* ── Main Nav Bar ── */}
-      <nav className="bg-white shadow-sm border-b border-gray-200 py-2 relative">
+      <nav className="bg-[#f8f5ed] shadow-sm border-b border-gray-200 py-2 relative">
         <div className="max-w-7xl mx-auto px-4 md:px-6 flex items-center justify-between">
 
           {/* Logo — smaller on mobile */}
@@ -337,17 +337,17 @@ export default function Header() {
                 {item.hasDropdown ? (
                   <button
                     onClick={() => { setOpenDropdown(openDropdown === item.label ? null : item.label); setOpenSubMenu(null); }}
-                    className="flex items-center gap-1 text-[13px] font-semibold text-gray-700 hover:text-[#b5245a] hover:bg-[#b5245a]/5 transition-all duration-200 px-3 py-2 rounded-md bg-transparent border-none cursor-pointer"
+                    className="flex items-center gap-1 text-[14px] font-extrabold text-gray-800 hover:text-[#b5245a] hover:bg-[#b5245a]/8 transition-all duration-200 px-3 py-2 rounded-md bg-transparent border-none cursor-pointer tracking-wider"
                   >
                     {item.label}
                     <svg width="10" height="10" viewBox="0 0 10 10" className="mt-0.5">
-                      <path d="M1 3l4 4 4-4" stroke="currentColor" strokeWidth="1.5" fill="none" />
+                      <path d="M1 3l4 4 4-4" stroke="currentColor" strokeWidth="2" fill="none" />
                     </svg>
                   </button>
                 ) : (
                   <Link
                     href={item.href}
-                    className="flex items-center gap-1 text-[13px] font-semibold text-gray-700 hover:text-[#b5245a] hover:bg-[#b5245a]/5 transition-all duration-200 px-3 py-2 rounded-md relative group"
+                    className="flex items-center gap-1 text-[14px] font-extrabold text-gray-800 hover:text-[#b5245a] hover:bg-[#b5245a]/8 transition-all duration-200 px-3 py-2 rounded-md relative group tracking-wider"
                   >
                     {item.label}
                     <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-[#b5245a] scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left rounded-full" />
