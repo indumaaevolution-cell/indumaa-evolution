@@ -129,7 +129,7 @@ export default function DanubePage() {
     <main className="bg-white min-h-screen">
 
       {/* ══ 1. HERO ══════════════════════════════════════════════════════════════ */}
-      <div className="relative w-full overflow-hidden h-48 sm:h-72 md:h-[420px]">
+      <div className="relative w-full overflow-hidden h-64 sm:h-96 md:h-[580px]">
         <Image
           src="/image copy 23.png"
           alt="Danube – Dubai"

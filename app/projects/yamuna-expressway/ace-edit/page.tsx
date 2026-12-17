@@ -6,9 +6,9 @@ import Image from "next/image";
 
 // ─── Slider images ─────────────────────────────────────────────────────────────
 const sliderImages = [
-  "/image copy 15.png",
-  "/image copy 13.png",
-  "/image copy 14.png",
+  "/image copy 41.png",
+  "/image copy 43.png",
+  "/image copy 41.png",
 ];
 
 // ─── Pricing plans ─────────────────────────────────────────────────────────────

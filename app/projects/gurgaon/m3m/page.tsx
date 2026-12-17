@@ -6,9 +6,9 @@ import Image from "next/image";
 
 // ─── Slider images ─────────────────────────────────────────────────────────────
 const sliderImages = [
-  "/image copy 10.png",
-  "/image copy 11.png",
-  "/image copy 12.png",
+  "/image copy 55.png",
+  "/image copy 57.png",
+  "/image copy 56.png",
 ];
 
 // ─── Amenities ─────────────────────────────────────────────────────────────────
@@ -255,7 +255,7 @@ export default function M3MGurgaonPage() {
       {/* ══ 1. HERO ══════════════════════════════════════════════════════════════ */}
       <div className="relative w-full overflow-hidden h-48 sm:h-72 md:h-[420px]">
         <Image
-          src="/image copy 10.png"
+          src="/image copy 58.png"
           alt="M3M Gurgaon"
           fill
           className="object-cover object-center"
@@ -410,7 +410,7 @@ export default function M3MGurgaonPage() {
                   <p className="text-gray-800 font-bold text-center text-lg mb-4">Master Plan</p>
                   <div className="rounded-xl overflow-hidden border border-gray-200 bg-gray-50" style={{ height: 300 }}>
                     <Image
-                      src="/image copy 10.png"
+                      src="/image copy 59.png"
                       alt="Master Plan"
                       width={600}
                       height={300}

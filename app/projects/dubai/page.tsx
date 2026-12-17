@@ -9,7 +9,7 @@ const dubaiProjects = [
   {
     name: "Danube",
     slug: "danube",
-    image: "/image copy.png",
+    image: "/image copy72.png",
     location: "Sheikh Zayed Road, Dubai",
     price: "AED 1.9 Million",
     propertyTypes: ["EXECUTIVE", "PREMIUM", "PRESTIGE", "Standard 3 BHK flats"],

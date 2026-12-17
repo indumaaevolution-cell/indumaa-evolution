@@ -75,15 +75,14 @@ export default function NoidaCommercialPage() {
     <main className="bg-white min-h-screen">
 
       {/* ── Hero ── */}
-      <div className="relative w-full overflow-hidden h-48 sm:h-72 md:h-[460px]">
+      <div className="relative w-full overflow-hidden" style={{ height: "60vw", maxHeight: 520 }}>
         <Image
-          src="/image copy 7.png"
+          src="/image copy 42.png"
           alt="Noida Commercial Projects"
           fill
           className="object-cover object-center"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/30" />
       </div>
 
       {/* ── Breadcrumb ── */}

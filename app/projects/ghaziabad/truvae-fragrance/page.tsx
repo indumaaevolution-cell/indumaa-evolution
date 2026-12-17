@@ -6,9 +6,10 @@ import Image from "next/image";
 
 // ─── Slider images ─────────────────────────────────────────────────────────────
 const sliderImages = [
-  "/image copy 15.png",
-  "/image copy 13.png",
-  "/image copy 14.png",
+  "/image copy 48 .png",
+  "/image copy 46.png",
+  "/image copy 47.png",
+  "/image copy 48.png",
 ];
 
 // ─── Amenities ─────────────────────────────────────────────────────────────────
@@ -358,7 +359,7 @@ export default function TruvaFragrancePage() {
                   <p className="text-gray-800 font-bold text-center text-lg mb-4">2 BHK</p>
                   <div className="rounded-xl overflow-hidden border border-gray-200 bg-gray-50" style={{ height: 260 }}>
                     <Image
-                      src="/image copy 16.png"
+                      src="/image copy 45.png"
                       alt="2 BHK Floor Plan"
                       width={500}
                       height={260}
@@ -373,7 +374,7 @@ export default function TruvaFragrancePage() {
                   <p className="text-gray-800 font-bold text-center text-lg mb-4">3 BHK</p>
                   <div className="rounded-xl overflow-hidden border border-gray-200 bg-gray-50" style={{ height: 260 }}>
                     <Image
-                      src="/image copy 16.png"
+                      src="/image copy 44.png"
                       alt="3 BHK Floor Plan"
                       width={500}
                       height={260}

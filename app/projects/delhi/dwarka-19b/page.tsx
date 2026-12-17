@@ -6,9 +6,9 @@ import Image from "next/image";
 
 // ─── Slider images ─────────────────────────────────────────────────────────────
 const sliderImages = [
-  "/image copy 15.png",
-  "/image copy 13.png",
-  "/image copy 14.png",
+  "/image copy 54.png",
+  "/image copy 53.png",
+  "/image copy 52.png",
 ];
 
 // ─── Amenities ─────────────────────────────────────────────────────────────────
@@ -28,6 +28,7 @@ const amenities = [
   "GRAND ENTRANCE LOBBY",
   "KID PLAY AREA",
   "EVENT SPACE & AMPHITHEATRE",
+  "FIRE FIGHTING EQUIPMENT",
 ];
 
 // ─── Amenity SVG Icons ──────────────────────────────────────────────────────────
@@ -163,6 +164,15 @@ function AmenityIcon({ label }: { label: string }) {
           <line x1="16" y1="4" x2="16" y2="18" stroke={c} strokeWidth="1.3" />
         </svg>
       );
+    case "FIRE FIGHTING EQUIPMENT":
+      return (
+        <svg width={s} height={s} viewBox="0 0 24 24" fill="none">
+          <path d="M12 2c0 0-4 3-4 7a4 4 0 008 0c0-4-4-7-4-7z" stroke={c} strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M12 9c0 0-2 1.5-2 3.5a2 2 0 004 0C14 10.5 12 9 12 9z" fill={c} />
+          <line x1="12" y1="17" x2="12" y2="22" stroke={c} strokeWidth="1.8" strokeLinecap="round" />
+          <line x1="9" y1="22" x2="15" y2="22" stroke={c} strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      );
     default:
       return <svg width={s} height={s} viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke={c} strokeWidth="1.8" /></svg>;
   }
@@ -228,9 +238,9 @@ export default function Dwarka19BPage() {
     <main className="bg-white min-h-screen">
 
       {/* ══ 1. HERO ══════════════════════════════════════════════════════════════ */}
-      <div className="relative w-full overflow-hidden h-48 sm:h-72 md:h-[400px]">
+      <div className="relative w-full overflow-hidden h-64 sm:h-96 md:h-[580px]">
         <Image
-          src="/image copy 15.png"
+          src="/image copy 52.png"
           alt="Dwarka Sector 19B – Delhi"
           fill
           className="object-cover object-center"
@@ -332,25 +342,6 @@ export default function Dwarka19BPage() {
               emerging as a promising destination for property buyers seeking quality living and
               long-term investment opportunities in Dwarka, Delhi.
             </p>
-
-            {/* Amenities heading + first 6 tiles */}
-            <div className="flex items-center gap-4 mb-6">
-              <h3 className="text-2xl font-bold text-gray-800">Room Amenities</h3>
-              <div className="w-10 h-0.5 bg-[#8b1a4a]" />
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {amenities.slice(0, 6).map((a) => (
-                <div
-                  key={a}
-                  className="flex flex-col items-center justify-center gap-2 py-5 px-2 rounded-xl border border-gray-200 hover:border-[#8b1a4a]/30 hover:shadow-sm transition-all bg-gray-50"
-                >
-                  <AmenityIcon label={a} />
-                  <span className="text-[9px] font-bold tracking-widest text-gray-500 text-center leading-tight uppercase">
-                    {a}
-                  </span>
-                </div>
-              ))}
-            </div>
           </div>
 
           {/* Right — form */}
@@ -361,21 +352,21 @@ export default function Dwarka19BPage() {
       </section>
 
       {/* ══ 4. FULL ROOM AMENITIES GRID ══════════════════════════════════════════ */}
-      <section className="py-14 px-6 bg-gray-50">
+      <section className="py-14 px-6 bg-white">
         <div className="max-w-5xl mx-auto">
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+          <div className="bg-white rounded-2xl border border-gray-200 p-8">
             <div className="flex items-center gap-4 mb-10">
               <h2 className="text-2xl font-bold text-gray-800">Room Amenities</h2>
               <div className="w-10 h-0.5 bg-[#8b1a4a]" />
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-5">
               {amenities.map((a) => (
                 <div
                   key={a}
-                  className="flex flex-col items-center justify-center gap-3 py-7 px-3 rounded-xl border border-gray-200 hover:border-[#8b1a4a]/30 hover:shadow-sm transition-all bg-gray-50"
+                  className="flex flex-col items-center justify-center gap-4 py-10 px-4 rounded-2xl border border-gray-200 hover:border-[#8b1a4a]/30 hover:shadow-md transition-all bg-gray-50 cursor-default"
                 >
                   <AmenityIcon label={a} />
-                  <span className="text-[9px] font-bold tracking-widest text-gray-500 text-center leading-tight uppercase">
+                  <span className="text-[10px] font-bold tracking-widest text-gray-500 text-center leading-tight uppercase">
                     {a}
                   </span>
                 </div>

@@ -125,11 +125,11 @@ const roomAmenities = [
   { icon: "🔥", label: "FIRE FIGHTING EQUIPMENT" },
 ];
 
-const sliderImages = ["/ab1.jpeg", "/ab4.jpeg", "/ab5.jpeg", "/own2.jpeg"];
+const sliderImages = ["/image copy 37.png", "/image copy 36.png", "/image copy 35.png"];
 const layoutImages = [
-  { src: "/ab1.jpeg", label: "" },
-  { src: "/ab4.jpeg", label: "GROUND FLOOR" },
-  { src: "/ab5.jpeg", label: "FIRST FLOOR" },
+  { src: "/image copy 35.png", label: "" },
+  { src: "/image copy 36.png", label: "GROUND FLOOR" },
+  { src: "/image copy 37.png", label: "FIRST FLOOR" },
 ];
 
 // ─── Component ────────────────────────────────────────────────────────────────
@@ -154,17 +154,17 @@ export default function ArcadiaVistaPage() {
   return (
     <main className="bg-white min-h-screen">
 
-      {/* ── Hero ── */}
-      <div className="relative w-full overflow-hidden" style={{ height: 420 }}>
-        <Image
-          src="/ab1.jpeg"
-          alt="Arcadia Vista Hero"
-          fill
-          className="object-cover object-center"
-          priority
+      {/* ── Hero Video ── */}
+      <section className="w-full bg-black flex justify-center">
+        <video
+          src="/arcadia.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="w-[65%] h-[85vh] object-cover"
         />
-        <div className="absolute inset-0 bg-black/30" />
-      </div>
+      </section>
 
       {/* ── Breadcrumb ── */}
       <div className="bg-white border-b border-gray-200 py-3 px-4">
@@ -239,7 +239,7 @@ export default function ArcadiaVistaPage() {
           <div className="bg-white rounded-2xl shadow-sm p-8 flex flex-col items-center gap-5">
             <h3 className="text-[#0d2d4a] text-lg font-semibold">Main Building – Second Floor</h3>
             <div className="relative w-full rounded-xl overflow-hidden" style={{ height: 260 }}>
-              <Image src="/ab4.jpeg" alt="Floor Plan" fill className="object-cover" sizes="50vw" />
+              <Image src="/image copy 34.png" alt="Floor Plan" fill className="object-cover" sizes="50vw" />
             </div>
             <div className="bg-[#0d2d4a] text-white text-sm font-medium px-6 py-2 rounded-full">
               Luxury Studio Apartment

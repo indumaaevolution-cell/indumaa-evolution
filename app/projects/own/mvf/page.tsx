@@ -30,9 +30,9 @@ const sliderImages = [
 ];
 
 const layoutImages = [
-  { src: "/ab1.jpeg", alt: "MVF Layout Plan 1" },
-  { src: "/ab4.jpeg", alt: "MVF Layout Plan 2" },
-  { src: "/ab5.jpeg", alt: "MVF Layout Plan 3" },
+  { src: "/image copy 31.png", alt: "MVF Location Map" },
+  { src: "/image copy 32.png", alt: "MVF 3D Layout Plan" },
+  { src: "/image copy 33.png", alt: "MVF Layout Plan" },
 ];
 
 export default function MVFPage() {
@@ -69,6 +69,18 @@ export default function MVFPage() {
           <span className="text-gray-800 font-semibold">MVF</span>
         </div>
       </div>
+
+      {/* Hero Video */}
+      <section className="w-full bg-black">
+        <video
+          src="/mvf-vid.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="w-full max-h-[70vh] object-cover"
+        />
+      </section>
 
       {/* Project Highlights */}
       <section className="py-14 px-4 bg-[#f5f5f0]">
@@ -147,6 +159,36 @@ export default function MVFPage() {
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery Section */}
+      <section className="px-4 pb-14 bg-[#f5f5f0]">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-8">
+            <span className="inline-block bg-[#2d6a4f] text-white text-sm font-semibold px-5 py-2 rounded-full mb-4">
+              Gallery
+            </span>
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-800">Project Site Photos</h2>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {[
+              { src: "/mvf2.jpeg", alt: "MVF Plot Boundary" },
+              { src: "/image copy 29.png", alt: "AGF MVF Gate" },
+              { src: "/image copy 30.png", alt: "MVF Aerial View" },
+              { src: "/mvf2.jpeg", alt: "MVF Site" },
+            ].map((img) => (
+              <div key={img.alt} className="relative aspect-square rounded-xl overflow-hidden shadow-md bg-gray-200 group cursor-pointer">
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  sizes="(max-width: 768px) 50vw, 25vw"
+                />
+              </div>
+            ))}
           </div>
         </div>
       </section>

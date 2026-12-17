@@ -6,9 +6,10 @@ import Image from "next/image";
 
 // ─── Slider images ─────────────────────────────────────────────────────────────
 const sliderImages = [
-  "/image copy 12.png",
-  "/image copy 11.png",
-  "/image copy 10.png",
+  "/image copy 63.png",
+  "/image copy 64.png",
+  "/image copy 65.png",
+  "/image copy 66.png",
 ];
 
 // ─── Amenities ─────────────────────────────────────────────────────────────────
@@ -228,9 +229,9 @@ export default function SignatureGlobalPage() {
     <main className="bg-white min-h-screen">
 
       {/* ══ 1. HERO ══════════════════════════════════════════════════════════════ */}
-      <div className="relative w-full overflow-hidden h-48 sm:h-72 md:h-[420px]">
+      <div className="relative w-full overflow-hidden h-64 sm:h-96 md:h-[580px]">
         <Image
-          src="/image copy 12.png"
+          src="/image copy 63.png"
           alt="Signature Global – Gurgaon"
           fill
           className="object-cover object-center"

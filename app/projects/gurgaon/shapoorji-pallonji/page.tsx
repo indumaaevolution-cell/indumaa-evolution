@@ -6,9 +6,9 @@ import Image from "next/image";
 
 // ─── Slider images ─────────────────────────────────────────────────────────────
 const sliderImages = [
-  "/image copy 11.png",
-  "/image copy 12.png",
-  "/image copy 10.png",
+  "/image copy 60.png",
+  "/image copy 61.png",
+  "/image copy 62.png",
 ];
 
 // ─── Amenities ─────────────────────────────────────────────────────────────────
@@ -230,7 +230,7 @@ export default function ShapoorjiPallonji() {
       {/* ══ 1. HERO ══════════════════════════════════════════════════════════════ */}
       <div className="relative w-full overflow-hidden h-48 sm:h-72 md:h-[420px]">
         <Image
-          src="/image copy 11.png"
+          src="/image copy 60.png"
           alt="Shapoorji Pallonji Joyville – Gurgaon"
           fill
           className="object-cover object-center"

@@ -72,7 +72,7 @@ export default function GreaterNoidaWestCommercialPage() {
     <main className="bg-white min-h-screen">
 
       {/* ── Hero ── */}
-      <div className="relative w-full overflow-hidden h-48 sm:h-72 md:h-[440px]">
+      <div className="relative w-full overflow-hidden h-64 sm:h-96 md:h-[580px]">
         <Image
           src="/image copy 10.png"
           alt="Greater Noida West Commercial Projects"
