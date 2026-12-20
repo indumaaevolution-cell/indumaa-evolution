@@ -152,7 +152,7 @@ export default function ArcadiaVistaPage() {
   };
 
   return (
-    <main className="bg-white min-h-screen">
+    <main className="bg-[#f8f5ed] min-h-screen">
 
       {/* ── Hero Video ── */}
       <section className="w-full bg-black flex justify-center">
@@ -274,24 +274,24 @@ export default function ArcadiaVistaPage() {
           {overviewCards.map((card) => (
             <div
               key={card.title}
-              className="rounded-2xl p-7"
-              style={{ background: "#2e2e2e" }}
+              className="rounded-2xl p-7 border border-gray-200 shadow-sm"
+              style={{ background: "#f8f5ed" }}
             >
-              <h4 className="text-white text-lg font-semibold text-center mb-5">{card.title}</h4>
+              <h4 className="text-gray-900 text-lg font-semibold text-center mb-5">{card.title}</h4>
               {card.rows.map((row, i) => (
                 <div key={i}>
                   <div className="flex justify-between items-center py-2.5">
                     {row.label ? (
                       <>
-                        <span className="text-white/60 text-sm">{row.label}</span>
-                        <span className="text-white font-semibold text-sm">{row.value}</span>
+                        <span className="text-gray-600 text-sm">{row.label}</span>
+                        <span className="text-gray-900 font-semibold text-sm">{row.value}</span>
                       </>
                     ) : (
-                      <span className="text-white text-sm w-full text-center">{row.value}</span>
+                      <span className="text-gray-900 text-sm w-full text-center">{row.value}</span>
                     )}
                   </div>
                   {i < card.rows.length - 1 && (
-                    <div className="border-b border-dashed border-white/20" />
+                    <div className="border-b border-dashed border-gray-300" />
                   )}
                 </div>
               ))}
@@ -304,26 +304,26 @@ export default function ArcadiaVistaPage() {
       <section className="bg-white px-6 pb-14">
         <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-5">
           {/* Prime Location */}
-          <div className="rounded-2xl p-7" style={{ background: "#2e2e2e" }}>
-            <h4 className="text-white text-lg font-semibold text-center mb-5">{locationCard.title}</h4>
+          <div className="rounded-2xl p-7 border border-gray-200 shadow-sm" style={{ background: "#f8f5ed" }}>
+            <h4 className="text-gray-900 text-lg font-semibold text-center mb-5">{locationCard.title}</h4>
             {locationCard.rows.map((row, i) => (
               <div key={row}>
-                <p className="text-white text-sm text-center py-2.5">{row}</p>
+                <p className="text-gray-900 text-sm text-center py-2.5">{row}</p>
                 {i < locationCard.rows.length - 1 && (
-                  <div className="border-b border-dashed border-white/20" />
+                  <div className="border-b border-dashed border-gray-300" />
                 )}
               </div>
             ))}
           </div>
 
           {/* Luxury Amenities */}
-          <div className="rounded-2xl p-7" style={{ background: "#2e2e2e" }}>
-            <h4 className="text-white text-lg font-semibold text-center mb-5">{amenitiesCard.title}</h4>
+          <div className="rounded-2xl p-7 border border-gray-200 shadow-sm" style={{ background: "#f8f5ed" }}>
+            <h4 className="text-gray-900 text-lg font-semibold text-center mb-5">{amenitiesCard.title}</h4>
             {amenitiesCard.rows.map((row, i) => (
               <div key={row}>
-                <p className="text-white text-sm text-center py-2.5">{row}</p>
+                <p className="text-gray-900 text-sm text-center py-2.5">{row}</p>
                 {i < amenitiesCard.rows.length - 1 && (
-                  <div className="border-b border-dashed border-white/20" />
+                  <div className="border-b border-dashed border-gray-300" />
                 )}
               </div>
             ))}
@@ -335,7 +335,7 @@ export default function ArcadiaVistaPage() {
       <section className="bg-[#f0f4f8] px-6 py-14">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Slider */}
-          <div className="relative rounded-2xl overflow-hidden bg-black" style={{ minHeight: 360 }}>
+          <div className="relative rounded-2xl overflow-hidden bg-black" style={{ minHeight: 520 }}>
             <Image
               src={sliderImages[slide]}
               alt={`Arcadia Vista ${slide + 1}`}

@@ -9,47 +9,45 @@ export default function VisionMissionPage() {
 
       {/* ── Hero Banner ── */}
       <section className="relative w-full h-[400px] sm:h-[580px] flex items-center justify-center overflow-hidden">
-        {/* deep blue gradient background */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background: "radial-gradient(ellipse at 30% 50%, #1a3a6e 0%, #0d1b3e 50%, #0a1628 100%)",
-          }}
+        <div className="absolute inset-0 bg-black/55 z-10" />
+        <Image
+          src="/image.png"
+          alt="Vision & Mission"
+          fill
+          className="object-cover object-center"
+          priority
         />
-
-        {/* circular tech pattern overlay */}
-        <div className="absolute inset-0 opacity-20 pointer-events-none">
-          <svg width="100%" height="100%" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice">
-            <circle cx="300" cy="300" r="250" fill="none" stroke="#4a7fc1" strokeWidth="1" />
-            <circle cx="300" cy="300" r="200" fill="none" stroke="#4a7fc1" strokeWidth="0.8" />
-            <circle cx="300" cy="300" r="150" fill="none" stroke="#4a7fc1" strokeWidth="0.6" />
-            <circle cx="300" cy="300" r="100" fill="none" stroke="#4a7fc1" strokeWidth="0.5" />
-            <line x1="300" y1="50" x2="300" y2="550" stroke="#4a7fc1" strokeWidth="0.5" />
-            <line x1="50" y1="300" x2="550" y2="300" stroke="#4a7fc1" strokeWidth="0.5" />
-            <line x1="120" y1="120" x2="480" y2="480" stroke="#4a7fc1" strokeWidth="0.4" />
-            <line x1="480" y1="120" x2="120" y2="480" stroke="#4a7fc1" strokeWidth="0.4" />
-            {/* small rectangles */}
-            {[...Array(8)].map((_, i) => (
-              <rect
-                key={i}
-                x={180 + i * 12}
-                y={80}
-                width="8"
-                height="8"
-                fill="none"
-                stroke="#4a7fc1"
-                strokeWidth="0.8"
-              />
-            ))}
-            {/* right side tech circles */}
-            <circle cx="750" cy="300" r="180" fill="none" stroke="#4a7fc1" strokeWidth="0.5" strokeDasharray="4 8" />
-            <circle cx="750" cy="300" r="120" fill="none" stroke="#4a7fc1" strokeWidth="0.5" strokeDasharray="4 8" />
-          </svg>
+        {/* bokeh light dots overlay */}
+        <div className="absolute inset-0 z-10 pointer-events-none overflow-hidden">
+          {[
+            { cx: "15%", cy: "40%", r: 60, op: 0.12 },
+            { cx: "25%", cy: "65%", r: 40, op: 0.1 },
+            { cx: "70%", cy: "30%", r: 80, op: 0.1 },
+            { cx: "80%", cy: "60%", r: 50, op: 0.12 },
+            { cx: "50%", cy: "20%", r: 35, op: 0.08 },
+            { cx: "90%", cy: "80%", r: 45, op: 0.09 },
+          ].map((dot, i) => (
+            <div
+              key={i}
+              className="absolute rounded-full"
+              style={{
+                left: dot.cx,
+                top: dot.cy,
+                width: dot.r * 2,
+                height: dot.r * 2,
+                transform: "translate(-50%, -50%)",
+                background: `radial-gradient(circle, rgba(255,180,100,${dot.op}) 0%, transparent 70%)`,
+              }}
+            />
+          ))}
         </div>
 
         <div className="relative z-20 flex flex-col items-center gap-4">
-          <h1 className="text-white text-4xl md:text-5xl font-light tracking-wide drop-shadow-lg" style={{ fontFamily: "Georgia, serif" }}>
-            Our Mission &amp; Vision
+          <h1
+            className="text-white text-4xl md:text-5xl font-light tracking-wide drop-shadow-lg"
+            style={{ fontFamily: "Georgia, serif" }}
+          >
+            Vision &amp; Mission
           </h1>
           <div className="w-16 h-px bg-white/40" />
           {/* scroll indicator */}
@@ -66,139 +64,168 @@ export default function VisionMissionPage() {
           <svg width="12" height="12" fill="none" stroke="#b5245a" strokeWidth="2.5" viewBox="0 0 24 24">
             <path d="M9 18l6-6-6-6" />
           </svg>
-          <span className="text-gray-400">Pages</span>
+          <span className="text-gray-400">About</span>
           <svg width="12" height="12" fill="none" stroke="#b5245a" strokeWidth="2.5" viewBox="0 0 24 24">
             <path d="M9 18l6-6-6-6" />
           </svg>
-          <span className="text-[#b5245a]">Mission &amp; Vision</span>
+          <span className="text-[#b5245a]">Vision &amp; Mission</span>
         </div>
       </div>
 
-      {/* ── Mission & Vision Content ── */}
-      <section className="bg-white py-12 sm:py-20 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+      {/* ── Mission & Vision Cards ── */}
+      <section className="bg-[#f8f5ed] py-20 px-6">
+        <div className="max-w-6xl mx-auto">
 
-          {/* Left — Mission + Vision text */}
-          <div className="flex flex-col gap-10">
-            {/* Who We Are pill */}
-            <div>
-              <span className="inline-block bg-pink-50 border border-[#b5245a]/20 text-[#b5245a] text-xs font-semibold px-4 py-1.5 rounded-full">
-                Who We Are
-              </span>
+          {/* Section header */}
+          <div className="text-center mb-14">
+            <div className="inline-flex items-center gap-3 mb-3">
+              <div className="w-8 h-px bg-[#b5245a]" />
+              <p className="text-[#b5245a] text-sm font-semibold tracking-widest uppercase">Our Core</p>
+              <div className="w-8 h-px bg-[#b5245a]" />
             </div>
-
-            {/* Our Mission */}
-            <div className="border-l-4 border-[#b5245a] pl-6">
-              <h2 className="text-[#1a1a2e] text-2xl font-bold mb-4">Our Mission</h2>
-              <p className="text-gray-600 text-sm md:text-base leading-relaxed">
-                To simplify and elevate the real estate journey by delivering transparent, reliable, and
-                value-driven consulting services. We strive to empower clients with informed decisions
-                through expert guidance, strong market knowledge, and ethical practices—ensuring
-                long-term trust, satisfaction, and growth in every residential and commercial
-                investment.
-              </p>
-            </div>
-
-            {/* Our Vision */}
-            <div className="border-l-4 border-[#b5245a] pl-6">
-              <h2 className="text-[#1a1a2e] text-2xl font-bold mb-4">Our Vision</h2>
-              <p className="text-gray-600 text-sm md:text-base leading-relaxed">
-                To be India&apos;s most trusted and admired real estate consulting brand, setting new
-                benchmarks in sales excellence, customer satisfaction, and professionalism. We
-                envision building lasting relationships while expanding our footprint across key
-                markets, driven by innovation, integrity, and a client-first approach.
-              </p>
-            </div>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900"
+              style={{ fontFamily: "var(--font-playfair)" }}>
+              What Drives <span className="text-[#b5245a]">Indumaa Evolution</span>
+            </h2>
           </div>
 
-          {/* Right — Illustration */}
-          <div className="flex items-center justify-center">
-            <div className="relative w-full max-w-md">
-              {/* light blue circle background */}
-              <div
-                className="absolute inset-0 rounded-full scale-90 opacity-20 blur-2xl"
-                style={{ background: "radial-gradient(circle, #93c5fd 0%, #bfdbfe 100%)" }}
-              />
-              {/* Target / mission illustration using SVG */}
-              <svg
-                viewBox="0 0 500 420"
-                className="w-full h-auto relative z-10"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                {/* Target circles */}
-                <circle cx="280" cy="200" r="160" fill="#dbeafe" opacity="0.5" />
-                <circle cx="280" cy="200" r="120" fill="#bfdbfe" opacity="0.6" />
-                <circle cx="280" cy="200" r="80" fill="#93c5fd" opacity="0.5" />
-                <circle cx="280" cy="200" r="45" fill="#3b82f6" opacity="0.7" />
-                <circle cx="280" cy="200" r="20" fill="#ef4444" opacity="0.9" />
-                {/* Arrow */}
-                <line x1="80" y1="80" x2="265" y2="192" stroke="#1e3a5f" strokeWidth="4" strokeLinecap="round" />
-                <polygon points="265,185 275,200 258,202" fill="#1e3a5f" />
-                {/* Gear top-left */}
-                <circle cx="90" cy="90" r="22" fill="none" stroke="#93c5fd" strokeWidth="3" />
-                <circle cx="90" cy="90" r="10" fill="#93c5fd" opacity="0.6" />
-                {[0,45,90,135,180,225,270,315].map((angle, i) => (
-                  <rect
-                    key={i}
-                    x="86"
-                    y="64"
-                    width="8"
-                    height="6"
-                    rx="1"
-                    fill="#93c5fd"
-                    transform={`rotate(${angle} 90 90)`}
-                  />
-                ))}
-                {/* Gear top-right smaller */}
-                <circle cx="160" cy="60" r="14" fill="none" stroke="#bfdbfe" strokeWidth="2.5" />
-                <circle cx="160" cy="60" r="6" fill="#bfdbfe" opacity="0.6" />
-                {[0,60,120,180,240,300].map((angle, i) => (
-                  <rect
-                    key={i}
-                    x="157"
-                    y="42"
-                    width="6"
-                    height="5"
-                    rx="1"
-                    fill="#bfdbfe"
-                    transform={`rotate(${angle} 160 60)`}
-                  />
-                ))}
-                {/* Person 1 — left standing */}
-                <circle cx="130" cy="295" r="16" fill="#f97316" />
-                <rect x="115" y="312" width="30" height="50" rx="6" fill="#f97316" />
-                <line x1="115" y1="330" x2="98" y2="355" stroke="#f97316" strokeWidth="6" strokeLinecap="round" />
-                <line x1="145" y1="330" x2="162" y2="310" stroke="#f97316" strokeWidth="6" strokeLinecap="round" />
-                {/* Laptop */}
-                <rect x="155" y="295" width="55" height="35" rx="4" fill="#1e3a5f" opacity="0.9" />
-                <rect x="150" y="328" width="65" height="5" rx="2" fill="#374151" />
-                {/* Person 2 — center sitting */}
-                <circle cx="245" cy="295" r="16" fill="#f97316" />
-                <rect x="230" y="312" width="30" height="45" rx="6" fill="#f97316" />
-                <line x1="230" y1="335" x2="215" y2="355" stroke="#f97316" strokeWidth="6" strokeLinecap="round" />
-                <line x1="258" y1="335" x2="275" y2="355" stroke="#f97316" strokeWidth="6" strokeLinecap="round" />
-                {/* Person 3 — right standing */}
-                <circle cx="370" cy="285" r="16" fill="#6366f1" />
-                <rect x="355" y="302" width="30" height="50" rx="6" fill="#6366f1" />
-                <line x1="355" y1="320" x2="338" y2="300" stroke="#6366f1" strokeWidth="6" strokeLinecap="round" />
-                <line x1="385" y1="320" x2="400" y2="295" stroke="#6366f1" strokeWidth="6" strokeLinecap="round" />
-                {/* Table */}
-                <rect x="140" y="338" width="200" height="8" rx="4" fill="#d1d5db" />
-                <line x1="160" y1="346" x2="160" y2="380" stroke="#d1d5db" strokeWidth="5" strokeLinecap="round" />
-                <line x1="320" y1="346" x2="320" y2="380" stroke="#d1d5db" strokeWidth="5" strokeLinecap="round" />
-              </svg>
+          {/* Two cards */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+            {/* Mission Card */}
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden group hover:shadow-lg transition-all duration-300">
+              <div className="h-1.5 w-full bg-gradient-to-r from-[#b5245a] to-[#e0527a]" />
+              <div className="p-8 md:p-10">
+                {/* Icon */}
+                <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6"
+                  style={{ background: "linear-gradient(135deg, #fce8ef 0%, #f9d4e2 100%)" }}>
+                  <svg width="32" height="32" fill="none" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9" stroke="#b5245a" strokeWidth="1.8" />
+                    <circle cx="12" cy="12" r="5" stroke="#b5245a" strokeWidth="1.8" />
+                    <circle cx="12" cy="12" r="2" fill="#b5245a" />
+                    <line x1="3" y1="5" x2="10.5" y2="11" stroke="#b5245a" strokeWidth="1.8" strokeLinecap="round" />
+                  </svg>
+                </div>
+                <h3 className="text-[#1a1a2e] text-2xl font-bold mb-4"
+                  style={{ fontFamily: "var(--font-playfair)" }}>
+                  Our Mission
+                </h3>
+                <div className="w-10 h-0.5 bg-[#b5245a] mb-5" />
+                <p className="text-gray-600 text-base leading-relaxed">
+                  To simplify and elevate the real estate journey by delivering transparent, reliable, and
+                  value-driven consulting services. We strive to empower clients with informed decisions
+                  through expert guidance, strong market knowledge, and ethical practices — ensuring
+                  long-term trust, satisfaction, and growth in every residential and commercial
+                  investment.
+                </p>
+                {/* Key points */}
+                <ul className="mt-6 space-y-2">
+                  {["Transparent & reliable consulting", "Expert market guidance", "Client-first approach"].map((pt) => (
+                    <li key={pt} className="flex items-center gap-3 text-sm text-gray-600">
+                      <span className="w-5 h-5 rounded-full bg-[#fce8ef] flex items-center justify-center shrink-0">
+                        <svg width="10" height="10" fill="none" viewBox="0 0 24 24">
+                          <path d="M20 6L9 17l-5-5" stroke="#b5245a" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </span>
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
+
+            {/* Vision Card */}
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden group hover:shadow-lg transition-all duration-300">
+              <div className="h-1.5 w-full bg-gradient-to-r from-[#1a1a2e] to-[#3a3a5e]" />
+              <div className="p-8 md:p-10">
+                {/* Icon */}
+                <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6"
+                  style={{ background: "linear-gradient(135deg, #e8e8f5 0%, #d4d4ee 100%)" }}>
+                  <svg width="32" height="32" fill="none" viewBox="0 0 24 24">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="#1a1a2e" strokeWidth="1.8" strokeLinecap="round" />
+                    <circle cx="12" cy="12" r="3" stroke="#1a1a2e" strokeWidth="1.8" />
+                  </svg>
+                </div>
+                <h3 className="text-[#1a1a2e] text-2xl font-bold mb-4"
+                  style={{ fontFamily: "var(--font-playfair)" }}>
+                  Our Vision
+                </h3>
+                <div className="w-10 h-0.5 bg-[#1a1a2e] mb-5" />
+                <p className="text-gray-600 text-base leading-relaxed">
+                  To be India&apos;s most trusted and admired real estate consulting brand, setting new
+                  benchmarks in sales excellence, customer satisfaction, and professionalism. We
+                  envision building lasting relationships while expanding our footprint across key
+                  markets, driven by innovation, integrity, and a client-first approach.
+                </p>
+                {/* Key points */}
+                <ul className="mt-6 space-y-2">
+                  {["India's most trusted real estate brand", "Sales excellence & professionalism", "Innovation & integrity driven"].map((pt) => (
+                    <li key={pt} className="flex items-center gap-3 text-sm text-gray-600">
+                      <span className="w-5 h-5 rounded-full bg-[#e8e8f5] flex items-center justify-center shrink-0">
+                        <svg width="10" height="10" fill="none" viewBox="0 0 24 24">
+                          <path d="M20 6L9 17l-5-5" stroke="#1a1a2e" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </span>
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
 
-      {/* ── Bottom Diamond Divider ── */}
-      <div className="bg-[#1a1a2e] py-4 flex justify-center">
-        <span
-          className="w-3 h-3 bg-[#b5245a] inline-block"
-          style={{ clipPath: "polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)" }}
-        />
-      </div>
+      {/* ── Values Strip ── */}
+      <section className="bg-[#1a1a2e] py-14 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-10">
+            <h2 className="text-white text-2xl md:text-3xl font-bold"
+              style={{ fontFamily: "var(--font-playfair)" }}>
+              Our Core <span className="text-[#b5245a]">Values</span>
+            </h2>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
+            {[
+              { icon: "🤝", title: "Trust", desc: "Building relationships on honesty and integrity" },
+              { icon: "💡", title: "Innovation", desc: "Embracing smart solutions for real estate" },
+              { icon: "⭐", title: "Excellence", desc: "Delivering world-class service every time" },
+              { icon: "❤️", title: "Client First", desc: "Your goals are our priority, always" },
+            ].map((val) => (
+              <div key={val.title}
+                className="bg-white/5 rounded-2xl p-6 text-center border border-white/10 hover:bg-white/10 transition-all duration-300">
+                <div className="text-3xl mb-3">{val.icon}</div>
+                <h4 className="text-white font-bold text-base mb-2">{val.title}</h4>
+                <p className="text-gray-400 text-xs leading-relaxed">{val.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── CTA ── */}
+      <section className="bg-[#f8f5ed] py-14 px-6 text-center">
+        <div className="max-w-2xl mx-auto">
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3"
+            style={{ fontFamily: "var(--font-playfair)" }}>
+            Ready to Work With Us?
+          </h2>
+          <p className="text-gray-500 text-sm mb-7">
+            Let our expert team guide you to the perfect real estate investment.
+          </p>
+          <div className="flex gap-4 justify-center flex-wrap">
+            <Link href="/contact"
+              className="bg-[#b5245a] text-white font-bold text-sm px-8 py-3 rounded-lg hover:bg-[#8f1a46] transition-colors tracking-widest uppercase">
+              Contact Us
+            </Link>
+            <Link href="/about/schedule-meeting"
+              className="border border-[#b5245a] text-[#b5245a] font-bold text-sm px-8 py-3 rounded-lg hover:bg-[#b5245a] hover:text-white transition-colors tracking-widest uppercase">
+              Schedule Meeting
+            </Link>
+          </div>
+        </div>
+      </section>
 
     </main>
   );

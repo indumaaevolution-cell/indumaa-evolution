@@ -6,9 +6,9 @@ import Image from "next/image";
 
 // ─── Slider images ─────────────────────────────────────────────────────────────
 const sliderImages = [
-  "/image copy 4.png",
-  "/image copy 5.png",
-  "/image copy 6.png",
+  "/image copy 94.png",
+  "/image copy 96.png",
+  "/image copy 97.png",
 ];
 
 // ─── Project tabs ──────────────────────────────────────────────────────────────
@@ -128,7 +128,7 @@ const floorPlanContent: Record<string, { title: string; desc: string; img: strin
   "Maze Garden": {
     title: "A Journey to Mindful Exploration",
     desc: "Step into an enchanting green labyrinth designed to calm the mind and awaken the senses. The Maze Garden at Vincitore Wellness Estate is more than a scenic escape — it is a therapeutic pathway where every turn encourages reflection, focus, and inner peace. Surrounded by oxygen-rich landscapes, fragrant flora, and nature-immersive pathways, this tranquil maze becomes a living meditation.",
-    img: "/image copy 7.png",
+    img: "/image copy 95.png",
   },
   "Bliss Lounge": {
     title: "Unwind in Pure Serenity",
@@ -242,23 +242,26 @@ export default function VincitorePage() {
     <main className="bg-white min-h-screen">
 
       {/* ══ 1. HERO ══════════════════════════════════════════════════════════════ */}
-      <div className="relative w-full overflow-hidden h-48 sm:h-72 md:h-[400px]">
-        <Image src="/image copy 4.png" alt="Vincitore – Dubai" fill className="object-cover object-top" priority />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#6b1535]/60" />
+      <div className="relative w-full overflow-hidden h-72 sm:h-[450px] md:h-[600px]">
+        <Image src="/image copy 94.png" alt="Vincitore – Dubai" fill className="object-cover object-center" priority />
       </div>
 
       {/* ══ 2. WELLNESS BANNER ═══════════════════════════════════════════════════ */}
-      <section className="bg-gradient-to-r from-[#6b1535] via-[#2d1a2e] to-black py-14 px-6 text-center">
-        <h2 className="text-white text-3xl md:text-4xl font-bold tracking-widest uppercase mb-4">
+      <section className="bg-[#1a0a10] py-16 px-6 text-center">
+        <p className="text-[#c9a84c] text-xs font-semibold tracking-[0.3em] uppercase mb-4">
+          Dubai · UAE
+        </p>
+        <h2 className="text-white text-3xl md:text-5xl font-bold tracking-widest uppercase mb-5">
           Wellness In Every Inch
         </h2>
-        <p className="text-white/70 text-sm md:text-base max-w-2xl mx-auto leading-relaxed mb-8">
+        <div className="w-16 h-px bg-[#c9a84c] mx-auto mb-6" />
+        <p className="text-white/60 text-sm md:text-base max-w-2xl mx-auto leading-relaxed mb-10">
           Experience the world&apos;s First Designer Wellness Lifestyle. GCC&apos;s First Scientifically Designed &amp; Certified
           Wellness Homes, Crafted by scientists, doctors &amp; engineers
         </p>
         <Link
           href="/contact"
-          className="inline-block border border-white text-white text-sm font-medium px-8 py-3 hover:bg-white hover:text-[#6b1535] transition-colors"
+          className="inline-block border border-white/50 text-white text-sm font-semibold tracking-widest uppercase px-10 py-3.5 hover:bg-white hover:text-[#1a0a10] transition-colors duration-200"
         >
           Contact Us
         </Link>
@@ -297,7 +300,7 @@ export default function VincitorePage() {
 
           {/* Stats cards */}
           <div className="border border-gray-200 rounded-2xl p-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
               {stats.map((stat, i) => (
                 <div
                   key={i}
@@ -324,10 +327,10 @@ export default function VincitorePage() {
               <button
                 key={tab}
                 onClick={() => setActiveFloor(tab)}
-                className={`px-5 py-2.5 rounded text-sm font-semibold tracking-wide transition-colors ${
+                className={`px-6 py-2.5 rounded text-sm font-semibold tracking-wide transition-colors ${
                   activeFloor === tab
                     ? "bg-[#2d2b45] text-white"
-                    : "bg-[#2d2b45]/80 text-white/80 hover:bg-[#2d2b45]"
+                    : "bg-white border border-gray-200 text-gray-600 hover:bg-[#2d2b45] hover:text-white"
                 }`}
               >
                 {tab}
@@ -336,19 +339,27 @@ export default function VincitorePage() {
           </div>
 
           {/* Floor plan content */}
-          <div className="flex flex-col md:flex-row gap-8 items-center">
-            <div className="flex-1">
-              <h3 className="text-[#c9a84c] text-xl font-semibold mb-4">{floorContent.title}</h3>
-              <p className="text-gray-600 text-sm leading-relaxed">{floorContent.desc}</p>
-            </div>
-            <div className="w-full md:w-80 shrink-0 relative rounded-2xl overflow-hidden shadow-md" style={{ height: 240 }}>
-              <Image
-                src={floorContent.img}
-                alt={activeFloor}
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, 320px"
-              />
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+            <div className="flex flex-col md:flex-row">
+              {/* Left — image */}
+              <div className="relative w-full md:w-1/2 shrink-0" style={{ minHeight: 360 }}>
+                <Image
+                  src={floorContent.img}
+                  alt={activeFloor}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+              </div>
+              {/* Right — text */}
+              <div className="flex-1 p-8 md:p-10 flex flex-col justify-center">
+                <span className="text-[#c9a84c] text-xs font-bold tracking-widest uppercase mb-3">{activeFloor}</span>
+                <h3 className="text-gray-900 text-2xl font-bold mb-3" style={{ fontFamily: "var(--font-playfair)" }}>
+                  {floorContent.title}
+                </h3>
+                <div className="w-10 h-0.5 bg-[#8b1a4a] mb-5" />
+                <p className="text-gray-500 text-sm leading-relaxed">{floorContent.desc}</p>
+              </div>
             </div>
           </div>
         </div>
@@ -358,7 +369,7 @@ export default function VincitorePage() {
       <section className="py-14 px-6 bg-white">
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row gap-8 items-stretch">
           {/* Slider */}
-          <div className="relative flex-1 rounded-2xl overflow-hidden shadow-md min-h-[280px] md:min-h-[360px]">
+          <div className="relative flex-1 rounded-2xl overflow-hidden shadow-md min-h-[480px] md:min-h-[650px]">
             <Image
               src={sliderImages[slide]}
               alt={`Vincitore ${slide + 1}`}

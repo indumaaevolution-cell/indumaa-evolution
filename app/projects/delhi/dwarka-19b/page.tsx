@@ -235,10 +235,10 @@ export default function Dwarka19BPage() {
   const next = () => setSlide((s) => (s + 1) % sliderImages.length);
 
   return (
-    <main className="bg-white min-h-screen">
+    <main className="bg-[#f8f5ed] min-h-screen">
 
       {/* ══ 1. HERO ══════════════════════════════════════════════════════════════ */}
-      <div className="relative w-full overflow-hidden h-64 sm:h-96 md:h-[580px]">
+      <div className="relative w-full overflow-hidden h-[500px] sm:h-[600px] md:h-[750px]">
         <Image
           src="/image copy 52.png"
           alt="Dwarka Sector 19B – Delhi"

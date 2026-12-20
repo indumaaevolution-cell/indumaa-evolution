@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -58,51 +58,51 @@ const navItems: NavItem[] = [
     hasDropdown: true,
     children: [
       {
-        label: "OWN PROJECTS", href: "/projects/own",
+        label: "OWN PROJECTS", href: "#",
         subChildren: [
-          { label: "Dholera", href: "/projects/own/Dholera" },
+          { label: "Dholera", href: "/projects/own/dholera" },
           { label: "MVF", href: "/projects/own/mvf" },
           { label: "ARCADIA VISTA", href: "/projects/own/arcadia-vista" },
         ],
       },
-      { label: "DHOLERA", href: "/projects/dholera" },
+      { label: "DHOLERA", href: "/projects/own/dholera" },
       { label: "DUBAI", href: "/projects/dubai" },
       {
-        label: "NOIDA", href: "/projects/noida",
+        label: "NOIDA", href: "#",
         subChildren: [
           { label: "COMMERCIAL", href: "/projects/noida/commercial" },
           { label: "RESIDENTIAL", href: "/projects/noida/residential" },
         ],
       },
       {
-        label: "GREATER NOIDA WEST", href: "/projects/greater-noida-west",
+        label: "GREATER NOIDA WEST", href: "#",
         subChildren: [
           { label: "COMMERCIAL", href: "/projects/greater-noida-west/commercial" },
           { label: "RESIDENTIAL", href: "/projects/greater-noida-west/residential" },
         ],
       },
       {
-        label: "YAMUNA EXPRESSWAY", href: "/projects/yamuna-expressway",
+        label: "YAMUNA EXPRESSWAY", href: "#",
         subChildren: [
           { label: "ACE ESTATE", href: "/projects/yamuna-expressway/ace-estate" },
           { label: "ACE EDIT", href: "/projects/yamuna-expressway/ace-edit" },
         ],
       },
       {
-        label: "GHAZIABAD", href: "/projects/ghaziabad",
+        label: "GHAZIABAD", href: "#",
         subChildren: [
           { label: "TRUVAE FRAGRANCE", href: "/projects/ghaziabad/truvae-fragrance" },
         ],
       },
       {
-        label: "DELHI", href: "/projects/delhi",
+        label: "DELHI", href: "#",
         subChildren: [
           { label: "OMAXE ESTATE", href: "/projects/delhi/omaxe-estate" },
           { label: "DWARKA 19B", href: "/projects/delhi/dwarka-19b" },
         ],
       },
       {
-        label: "GURGAON", href: "/projects/gurgaon",
+        label: "GURGAON", href: "#",
         subChildren: [
           { label: "M3M", href: "/projects/gurgaon/m3m" },
           { label: "SHAPOORJI PALLONJI", href: "/projects/gurgaon/shapoorji-pallonji" },
@@ -110,7 +110,7 @@ const navItems: NavItem[] = [
         ],
       },
       {
-        label: "MUMBAI", href: "/projects/mumbai",
+        label: "MUMBAI", href: "#",
         subChildren: [
           { label: "GODREJ", href: "/projects/mumbai/godrej" },
           { label: "SHAPOORJI PALLONJI", href: "/projects/mumbai/shapoorji-pallonji" },
@@ -118,7 +118,7 @@ const navItems: NavItem[] = [
         ],
       },
       {
-        label: "PUNE", href: "/projects/pune",
+        label: "PUNE", href: "#",
         subChildren: [
           { label: "SHAPOORJI PALLONJI", href: "/projects/pune/shapoorji-pallonji" },
         ],
@@ -204,7 +204,7 @@ function MobileNavItem({
                 <Link
                   key={child.label}
                   href={child.href}
-                  onClick={closeMenu}
+                  onClick={(e) => { if (child.href === "#") e.preventDefault(); else closeMenu(); }}
                   className="flex items-center gap-2 pl-9 pr-5 py-2 text-[11px] font-semibold text-gray-600 hover:text-[#b5245a] hover:bg-pink-50 transition-colors border-t border-gray-100 uppercase tracking-wide"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-[#b5245a] shrink-0" />
@@ -256,38 +256,56 @@ export default function Header() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [openSubMenu, setOpenSubMenu] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const closeTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const closeMenu = () => setMobileMenuOpen(false);
+
+  const handleMouseEnter = (label: string) => {
+    if (closeTimeout.current) clearTimeout(closeTimeout.current);
+    setOpenDropdown(label);
+  };
+
+  const handleMouseLeave = () => {
+    closeTimeout.current = setTimeout(() => {
+      setOpenDropdown(null);
+      setOpenSubMenu(null);
+    }, 150);
+  };
+
+  const handleSubMenuEnter = (label: string) => {
+    if (closeTimeout.current) clearTimeout(closeTimeout.current);
+    setOpenSubMenu(label);
+  };
+
+  const handleSubMenuLeave = () => {
+    closeTimeout.current = setTimeout(() => {
+      setOpenSubMenu(null);
+    }, 150);
+  };
 
   return (
     <header className="w-full font-sans sticky top-0 z-50 shadow-md">
 
       {/* ── Top Bar ── */}
-      <div className="bg-[#2b2b2b] text-white text-sm px-4 py-2">
+      <div className="bg-white text-gray-900 text-sm px-4 py-2 border-b border-gray-200">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
           {/* Left */}
           <div className="hidden sm:flex items-center gap-4 flex-wrap">
             <span className="flex items-center gap-1.5">
               <span className="text-[#b5245a] font-semibold uppercase text-xs tracking-wider">CALL:</span>
-              <a href="tel:+919990347428" className="hover:text-gray-300 transition-colors text-xs">+91 9990347428</a>
+              <a href="tel:+919990347428" className="hover:text-gray-600 transition-colors text-xs text-gray-900 font-bold">+91 9990347428</a>
             </span>
             <span className="hidden md:flex items-center gap-1.5">
               <span className="text-[#b5245a] font-semibold uppercase text-xs tracking-wider">EMAIL:</span>
-              <a href="mailto:info@indumaaevolution.com" className="hover:text-gray-300 transition-colors text-xs">INFO@INDUMAAEVOLUTION.COM</a>
+              <a href="mailto:info@indumaaevolution.com" className="hover:text-gray-600 transition-colors text-xs text-gray-900 font-bold">INFO@INDUMAAEVOLUTION.COM</a>
             </span>
           </div>
           <div className="flex sm:hidden items-center gap-1.5">
             <span className="text-[#b5245a] font-semibold uppercase text-xs tracking-wider">CALL:</span>
-            <a href="tel:+919990347428" className="hover:text-gray-300 transition-colors text-xs">+91 9990347428</a>
+            <a href="tel:+919990347428" className="hover:text-gray-600 transition-colors text-xs text-gray-900 font-bold">+91 9990347428</a>
           </div>
           {/* Right */}
-          <div className="flex items-center gap-3">
-            <div className="hidden sm:flex items-center gap-2">
-              {socialLinks.map((s) => (
-                <a key={s.label} href={s.href} aria-label={s.label} className="text-[#b5245a] hover:text-[#8f1a46] transition-colors">{s.icon}</a>
-              ))}
-            </div>
-            <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2">
               <div className="hidden sm:flex flex-col items-end">
                 <div className="flex gap-0.5">
                   {[...Array(5)].map((_, i) => (
@@ -296,7 +314,7 @@ export default function Header() {
                     </svg>
                   ))}
                 </div>
-                <span className="text-xs text-gray-300 mt-0.5">Indumaa Evolution Pvt Ltd</span>
+                <span className="text-gray-900 text-xs font-semibold tracking-wider uppercase">Indumaa Evolution Pvt Ltd</span>
               </div>
               <div
                 className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-white font-bold text-sm"
@@ -305,7 +323,6 @@ export default function Header() {
                 5
               </div>
             </div>
-          </div>
         </div>
       </div>
 
@@ -331,8 +348,8 @@ export default function Header() {
               <div
                 key={item.label}
                 className="relative"
-                onMouseEnter={() => { item.hasDropdown && setOpenDropdown(item.label); setOpenSubMenu(null); }}
-                onMouseLeave={() => { setOpenDropdown(null); setOpenSubMenu(null); }}
+                onMouseEnter={() => item.hasDropdown && handleMouseEnter(item.label)}
+                onMouseLeave={handleMouseLeave}
               >
                 {item.hasDropdown ? (
                   <button
@@ -356,16 +373,21 @@ export default function Header() {
 
                 {/* Level-1 Dropdown */}
                 {item.hasDropdown && openDropdown === item.label && (
-                  <div className="absolute top-full left-0 mt-1 w-56 bg-white shadow-xl border border-gray-100 z-50 rounded-lg py-1">
+                  <div
+                    className="absolute top-full left-0 mt-1 w-56 bg-white shadow-xl border border-gray-100 z-50 rounded-lg py-1"
+                    onMouseEnter={() => { if (closeTimeout.current) clearTimeout(closeTimeout.current); }}
+                    onMouseLeave={handleMouseLeave}
+                  >
                     {item.children?.map((child) => (
                       <div
                         key={child.label}
                         className="relative"
-                        onMouseEnter={() => child.subChildren && child.subChildren.length > 0 && setOpenSubMenu(child.label)}
-                        onMouseLeave={() => setOpenSubMenu(null)}
+                        onMouseEnter={() => handleSubMenuEnter(child.label)}
+                        onMouseLeave={handleSubMenuLeave}
                       >
                         <Link
                           href={child.href}
+                          onClick={(e) => { if (child.href === "#") e.preventDefault(); }}
                           className={`flex items-center justify-between px-4 py-2.5 text-xs font-semibold uppercase tracking-wide transition-colors border-b border-gray-50 last:border-0 ${
                             openSubMenu === child.label
                               ? "bg-[#b5245a] text-white"
@@ -381,7 +403,11 @@ export default function Header() {
                         </Link>
                         {/* Level-2 Sub-dropdown */}
                         {child.subChildren && child.subChildren.length > 0 && openSubMenu === child.label && (
-                          <div className="absolute left-full top-0 w-52 bg-white shadow-xl border border-gray-100 z-50 rounded-lg py-1 ml-1">
+                          <div
+                            className="absolute left-full top-0 w-52 bg-white shadow-xl border border-gray-100 z-50 rounded-lg py-1 ml-1"
+                            onMouseEnter={() => { if (closeTimeout.current) clearTimeout(closeTimeout.current); }}
+                            onMouseLeave={handleSubMenuLeave}
+                          >
                             {child.subChildren.map((sub) => (
                               <Link
                                 key={sub.label}

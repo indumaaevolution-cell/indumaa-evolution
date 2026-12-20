@@ -90,10 +90,10 @@ export default function PuneShapoorjiPage() {
   };
 
   return (
-    <main className="bg-white min-h-screen">
+    <main className="bg-[#f8f5ed] min-h-screen">
 
       {/* ── Hero ── */}
-      <div className="relative w-full overflow-hidden" style={{ height: "70vw", maxHeight: 680 }}>
+      <div className="relative w-full overflow-hidden" style={{ height: "70vw", maxHeight: 750 }}>
         <Image
           src="/image copy 60.png"
           alt="Shapoorji Pallonji Pune"
@@ -135,7 +135,7 @@ export default function PuneShapoorjiPage() {
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6">
 
           {/* Image Slider */}
-          <div className="relative rounded-2xl overflow-hidden bg-black" style={{ minHeight: 380 }}>
+          <div className="relative rounded-2xl overflow-hidden bg-black" style={{ minHeight: 520 }}>
             <Image
               src={sliderImages[currentSlide]}
               alt={`Shapoorji Pune ${currentSlide + 1}`}

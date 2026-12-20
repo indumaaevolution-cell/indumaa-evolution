@@ -61,11 +61,14 @@ function StarRating({ count }: { count: number }) {
 export default function TestimonialsSection() {
   const [start, setStart] = useState(0);
 
-  // On mobile show 1 card, on desktop 3
-  const isMobileVisible = 1;
-  const totalDots = testimonials.length;
-  const prev = () => setStart((s) => Math.max(0, s - 1));
-  const next = () => setStart((s) => Math.min(testimonials.length - 1, s + 1));
+  const TOTAL = testimonials.length;
+  const DESKTOP_VISIBLE = 3;
+  const totalDotsDesktop = TOTAL - DESKTOP_VISIBLE + 1;
+
+  const prev = () => setStart((s) => (s - 1 + TOTAL) % TOTAL);
+  const next = () => setStart((s) => (s + 1) % TOTAL);
+  const prevDesktop = () => setStart((s) => (s - 1 + totalDotsDesktop) % totalDotsDesktop);
+  const nextDesktop = () => setStart((s) => (s + 1) % totalDotsDesktop);
 
   return (
     <section className="w-full bg-[#f8f8fb] py-14 sm:py-20 px-4 sm:px-6">
@@ -73,7 +76,9 @@ export default function TestimonialsSection() {
       <div className="max-w-7xl mx-auto text-center mb-10 sm:mb-16">
         <div className="w-8 h-0.5 bg-[#b5245a] mx-auto mb-4" />
         <p className="text-[#b5245a] text-sm italic mb-3">What said about us</p>
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900">Testimonials</h2>
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900"
+          style={{ fontFamily: "var(--font-playfair)" }}
+        >Testimonials</h2>
       </div>
 
       {/* Mobile: single card slider */}
@@ -82,9 +87,8 @@ export default function TestimonialsSection() {
         <div className="flex sm:hidden items-center gap-3">
           <button
             onClick={prev}
-            disabled={start === 0}
             aria-label="Previous"
-            className="shrink-0 w-9 h-9 rounded-full bg-[#1a1a2e] text-white flex items-center justify-center hover:bg-[#b5245a] disabled:opacity-25 transition-colors"
+            className="shrink-0 w-9 h-9 rounded-full bg-[#b5245a] text-white flex items-center justify-center hover:bg-[#8b1535] transition-colors"
           >
             <svg width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
               <path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
@@ -95,7 +99,7 @@ export default function TestimonialsSection() {
             {(() => {
               const t = testimonials[start];
               return (
-                <div className="rounded-2xl flex flex-col gap-4 p-6 bg-[#1a1a2e] text-white shadow-2xl">
+                <div className="rounded-2xl flex flex-col gap-4 p-6 bg-[#b5245a] text-white shadow-2xl">
                   <div className="flex items-center gap-3">
                     <div className="relative w-12 h-12 rounded-full overflow-hidden shrink-0 border-2 border-[#b5245a]">
                       <Image src={t.avatar} alt={t.name} fill style={{ objectFit: "cover", objectPosition: "top" }} sizes="48px" />
@@ -123,9 +127,8 @@ export default function TestimonialsSection() {
 
           <button
             onClick={next}
-            disabled={start >= testimonials.length - 1}
             aria-label="Next"
-            className="shrink-0 w-9 h-9 rounded-full bg-[#1a1a2e] text-white flex items-center justify-center hover:bg-[#b5245a] disabled:opacity-25 transition-colors"
+            className="shrink-0 w-9 h-9 rounded-full bg-[#b5245a] text-white flex items-center justify-center hover:bg-[#8b1535] transition-colors"
           >
             <svg width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
               <path d="M9 18l6-6-6-6" strokeLinecap="round" strokeLinejoin="round" />
@@ -136,10 +139,9 @@ export default function TestimonialsSection() {
         {/* Desktop: 3 cards slider */}
         <div className="hidden sm:flex items-center gap-4">
           <button
-            onClick={() => setStart((s) => Math.max(0, s - 1))}
-            disabled={start === 0}
+            onClick={prevDesktop}
             aria-label="Previous"
-            className="shrink-0 w-10 h-10 rounded-full bg-[#1a1a2e] text-white flex items-center justify-center hover:bg-[#b5245a] disabled:opacity-25 transition-colors"
+            className="shrink-0 w-10 h-10 rounded-full bg-[#b5245a] text-white flex items-center justify-center hover:bg-[#8b1535] transition-colors"
           >
             <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
               <path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
@@ -153,7 +155,7 @@ export default function TestimonialsSection() {
                 <div
                   key={t.id}
                   className={`flex-1 rounded-2xl flex flex-col gap-4 p-7 transition-all duration-300 ${
-                    isCenter ? "bg-[#1a1a2e] text-white shadow-2xl" : "bg-white text-gray-800 shadow-md border border-gray-100"
+                    isCenter ? "bg-[#b5245a] text-white shadow-2xl" : "bg-white text-gray-800 shadow-md border border-gray-100"
                   }`}
                 >
                   <div className="flex items-center gap-4">
@@ -182,10 +184,9 @@ export default function TestimonialsSection() {
           </div>
 
           <button
-            onClick={() => setStart((s) => Math.min(testimonials.length - 3, s + 1))}
-            disabled={start >= testimonials.length - 3}
+            onClick={nextDesktop}
             aria-label="Next"
-            className="shrink-0 w-10 h-10 rounded-full bg-[#1a1a2e] text-white flex items-center justify-center hover:bg-[#b5245a] disabled:opacity-25 transition-colors"
+            className="shrink-0 w-10 h-10 rounded-full bg-[#b5245a] text-white flex items-center justify-center hover:bg-[#8b1535] transition-colors"
           >
             <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
               <path d="M9 18l6-6-6-6" strokeLinecap="round" strokeLinejoin="round" />

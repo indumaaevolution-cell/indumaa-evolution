@@ -9,7 +9,7 @@ const dubaiProjects = [
   {
     name: "Danube",
     slug: "danube",
-    image: "/image copy72.png",
+    image: "/image copy.png",
     location: "Sheikh Zayed Road, Dubai",
     price: "AED 1.9 Million",
     propertyTypes: ["EXECUTIVE", "PREMIUM", "PRESTIGE", "Standard 3 BHK flats"],
@@ -17,7 +17,7 @@ const dubaiProjects = [
   {
     name: "Azizi",
     slug: "azizi",
-    image: "/image copy 2.png",
+    image: "/image copy 117.png",
     location: "Sports City, Dubai",
     price: "AED 850,000",
     propertyTypes: ["STUDIO", "1 BEDROOM", "2 BEDROOM", "3 BEDROOM", "Office"],
@@ -41,7 +41,7 @@ const dubaiProjects = [
   {
     name: "Damac",
     slug: "damac",
-    image: "/image copy 2.png",
+    image: "/image copy 118.png",
     location: "Sports City, Dubai",
     price: "AED 850,000",
     propertyTypes: ["STUDIO", "1 BEDROOM", "2 BEDROOM", "3 BEDROOM", "Office"],
@@ -49,7 +49,7 @@ const dubaiProjects = [
   {
     name: "Binghatti",
     slug: "binghatti",
-    image: "/image copy 3.png",
+    image: "/image copy 119.png",
     location: "Dubai Maritime City, Dubai",
     price: "AED 1.4 Million",
     propertyTypes: ["STUDIO", "1 BEDROOM", "2 BEDROOM", "3 BEDROOM", "4 BEDROOM", "BREEZ VILLA"],
@@ -96,10 +96,10 @@ function HomeIcon() {
 
 export default function DubaiProjectsPage() {
   return (
-    <main className="bg-white min-h-screen">
+    <main className="bg-[#f8f5ed] min-h-screen">
 
       {/* ── Hero ── */}
-      <div className="relative w-full overflow-hidden h-48 sm:h-72 md:h-[420px]">
+      <div className="relative w-full overflow-hidden h-[500px] sm:h-[600px] md:h-[750px]">
         <Image
           src="/image copy.png"
           alt="Dubai Projects Hero"

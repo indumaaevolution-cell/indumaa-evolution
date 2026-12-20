@@ -81,10 +81,10 @@ export default function AbhinandanLodhaPage() {
   const handleSubmit = (e: React.FormEvent) => { e.preventDefault(); alert("Thank you! We will contact you soon."); setForm({ name: "", number: "", email: "", message: "" }); };
 
   return (
-    <main className="bg-white min-h-screen">
+    <main className="bg-[#f8f5ed] min-h-screen">
 
       {/* Hero */}
-      <div className="relative w-full overflow-hidden" style={{ height: "60vw", maxHeight: 520 }}>
+      <div className="relative w-full overflow-hidden" style={{ height: "60vw", maxHeight: 750 }}>
         <Image src="/image copy 66.png" alt="Abhinandan Lodha Mumbai" fill className="object-cover object-center" priority />
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/40" />
         <div className="absolute bottom-8 left-8">
@@ -107,7 +107,7 @@ export default function AbhinandanLodhaPage() {
       {/* Slider + Form */}
       <section className="px-4 py-10">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="relative rounded-2xl overflow-hidden bg-black" style={{ minHeight: 340 }}>
+          <div className="relative rounded-2xl overflow-hidden bg-black" style={{ minHeight: 520 }}>
             <Image src={sliderImages[currentSlide]} alt={`Abhinandan Lodha ${currentSlide + 1}`} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
             <button onClick={() => setLightboxOpen(true)} className="absolute top-4 right-4 w-10 h-10 bg-white/90 rounded-full flex items-center justify-center hover:bg-white transition-colors shadow" aria-label="Zoom">
               <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" stroke="#333" strokeWidth="2" /><path d="M16.5 16.5L21 21" stroke="#333" strokeWidth="2" strokeLinecap="round" /></svg>

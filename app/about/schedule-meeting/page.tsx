@@ -67,26 +67,29 @@ export default function ScheduleMeetingPage() {
       </div>
 
       {/* ── Main Section ── */}
-      <section className="bg-white py-0">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 min-h-[600px]">
+      <section className="bg-[#f8f5ed] py-16 px-6">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
 
-          {/* Left — Meeting image (hidden on mobile) */}
-          <div className="hidden lg:block relative min-h-[600px]">
+          {/* Left — Founder image */}
+          <div className="relative rounded-2xl overflow-hidden shadow-xl" style={{ minHeight: 520 }}>
             <Image
               src="/image.png"
               alt="Schedule a Meeting"
               fill
-              className="object-cover object-center"
+              className="object-cover object-top"
             />
-            <div className="absolute inset-0 bg-black/20" />
           </div>
 
           {/* Right — Form */}
-          <div className="flex flex-col justify-center px-5 sm:px-8 md:px-14 py-10 sm:py-14">
-            <h2 className="text-[#1a1a2e] text-2xl sm:text-3xl font-bold mb-2">
-              Schedule a Meeting
-            </h2>
-            <p className="text-gray-400 text-sm mb-8 sm:mb-10">We would love to connect with you!</p>
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 px-8 py-10">
+            <div className="mb-8">
+              <h2 className="text-[#1a1a2e] text-2xl sm:text-3xl font-bold mb-1"
+                style={{ fontFamily: "var(--font-playfair)" }}>
+                Schedule a Meeting
+              </h2>
+              <div className="w-10 h-0.5 bg-[#b5245a] mt-2 mb-2" />
+              <p className="text-gray-400 text-sm">We would love to connect with you!</p>
+            </div>
 
             {sent ? (
               <div className="flex flex-col items-center justify-center h-48 gap-4">
@@ -152,11 +155,11 @@ export default function ScheduleMeetingPage() {
                 </div>
 
                 {/* Purpose / Regards */}
-                <div>
-                  <p className="text-gray-400 text-xs text-center mb-3 tracking-wide">Purpose / Regards</p>
-                  <div className="flex flex-wrap gap-6 justify-center">
+                <div className="bg-[#f8f5ed] rounded-xl p-4">
+                  <p className="text-gray-500 text-xs text-center mb-3 tracking-widest uppercase font-semibold">Purpose / Regards</p>
+                  <div className="flex flex-wrap gap-4 justify-center">
                     {["Resident", "Commercial", "Plots", "Other"].map((opt) => (
-                      <label key={opt} className="flex items-center gap-2 cursor-pointer text-sm text-gray-600">
+                      <label key={opt} className="flex items-center gap-2 cursor-pointer text-sm text-gray-600 hover:text-[#b5245a] transition-colors">
                         <input
                           type="radio"
                           name="purpose"
@@ -185,7 +188,7 @@ export default function ScheduleMeetingPage() {
                 {/* Submit */}
                 <button
                   type="submit"
-                  className="w-full bg-[#7a1040] text-white font-semibold text-sm py-4 uppercase tracking-widest hover:bg-[#b5245a] transition-colors mt-2"
+                  className="w-full bg-[#b5245a] text-white font-bold text-sm py-4 uppercase tracking-widest hover:bg-[#8f1a46] transition-colors rounded-lg mt-2"
                 >
                   Send Message
                 </button>

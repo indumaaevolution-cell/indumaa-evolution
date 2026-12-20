@@ -3,7 +3,6 @@
 import Link from "next/link";
 import Image from "next/image";
 
-// ─── Sub-projects ──────────────────────────────────────────────────────────────
 const subProjects = [
   {
     name: "Sobha SkyParks",
@@ -11,30 +10,26 @@ const subProjects = [
     location: "Dubai Maritime City, Dubai",
     price: "INR 1.2 Mn Onwards",
     type: "Residential",
-    propertyTypes: ["2 BHK flats", "3 BHK flats"],
-    highlight: false,
+    propertyTypes: ["2 BHK Flats", "3 BHK Flats"],
   },
   {
     name: "Sobha AquaCrest",
     image: "/image copy 27.png",
-    location: "8th Floor Conrad Sales Office Tower, behind Conrad Hotel, Sheikh Zayed Road, Dubai, UAE",
+    location: "8th Floor Conrad Sales Office Tower, Sheikh Zayed Road, Dubai, UAE",
     price: "On Request",
     type: "Commercial",
-    propertyTypes: ["3 BHK flats", "4 BHK flatsS"],
-    highlight: true,
+    propertyTypes: ["3 BHK Flats", "4 BHK Flats"],
   },
   {
-    name: "Sobha Central Sobha Central",
+    name: "Sobha Central",
     image: "/image copy 28.png",
-    location: "8th Floor Conrad Sales Office Tower, behind Conrad Hotel, Sheikh Zayed Road, Dubai, UAE",
+    location: "8th Floor Conrad Sales Office Tower, Sheikh Zayed Road, Dubai, UAE",
     price: "On Request",
     type: "Commercial",
-    propertyTypes: ["3 BHK flats", "4 BHK flatsS"],
-    highlight: false,
+    propertyTypes: ["3 BHK Flats", "4 BHK Flats"],
   },
 ];
 
-// ─── Chevron ────────────────────────────────────────────────────────────────────
 function Chevron() {
   return (
     <svg width="12" height="12" fill="none" viewBox="0 0 24 24">
@@ -43,43 +38,12 @@ function Chevron() {
   );
 }
 
-// ─── Icons ──────────────────────────────────────────────────────────────────────
-function LocationIcon() {
-  return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" className="shrink-0 mt-0.5">
-      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#8b1a4a" />
-      <circle cx="12" cy="9" r="2.5" fill="white" />
-    </svg>
-  );
-}
-function PriceIcon() {
-  return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" className="shrink-0 mt-0.5">
-      <rect x="2" y="6" width="20" height="12" rx="2" fill="#8b1a4a" />
-      <rect x="5" y="9" width="2" height="6" fill="white" />
-      <rect x="8" y="9" width="2" height="6" fill="white" />
-      <rect x="11" y="9" width="2" height="6" fill="white" />
-      <rect x="14" y="9" width="2" height="6" fill="white" />
-      <rect x="17" y="9" width="2" height="6" fill="white" />
-    </svg>
-  );
-}
-function HomeIcon() {
-  return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" className="shrink-0 mt-0.5">
-      <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z" fill="#8b1a4a" />
-      <path d="M9 21V12h6v9" stroke="white" strokeWidth="1.5" />
-    </svg>
-  );
-}
-
-// ─── Page ───────────────────────────────────────────────────────────────────────
 export default function SobhaGroupPage() {
   return (
-    <main className="bg-white min-h-screen">
+    <main className="bg-[#f8f5ed] min-h-screen">
 
       {/* ══ 1. HERO ══════════════════════════════════════════════════════════════ */}
-      <div className="relative w-full overflow-hidden h-48 sm:h-72 md:h-[420px]">
+      <div className="relative w-full overflow-hidden h-[500px] sm:h-[600px] md:h-[750px]">
         <Image
           src="/image copy 27.png"
           alt="Sobha Group – Dubai"
@@ -87,7 +51,7 @@ export default function SobhaGroupPage() {
           className="object-cover object-center"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/30" />
+        <div className="absolute inset-0 bg-black/30" />
       </div>
 
       {/* ── Breadcrumb ── */}
@@ -101,100 +65,85 @@ export default function SobhaGroupPage() {
         </div>
       </div>
 
-      {/* ══ 2. SUB-PROJECT CARDS ═════════════════════════════════════════════════ */}
-      <section className="py-14 px-6 bg-white">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+      {/* ══ 2. SECTION HEADER ════════════════════════════════════════════════════ */}
+      <section className="pt-14 pb-4 px-6 text-center">
+        <div className="inline-flex items-center gap-3 mb-3">
+          <div className="w-8 h-px bg-[#8b1a4a]" />
+          <p className="text-[#8b1a4a] text-xs font-bold tracking-widest uppercase">Dubai · UAE</p>
+          <div className="w-8 h-px bg-[#8b1a4a]" />
+        </div>
+        <h2 className="text-3xl md:text-4xl font-bold text-gray-900" style={{ fontFamily: "var(--font-playfair)" }}>
+          Sobha Group Projects
+        </h2>
+      </section>
+
+      {/* ══ 3. PROJECT CARDS ═════════════════════════════════════════════════════ */}
+      <section className="py-10 px-6">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-7">
           {subProjects.map((p) => (
             <div
               key={p.name}
-              className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 border border-gray-100 flex flex-col"
+              className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col group"
             >
-              {/* Image with maroon border frame */}
-              <div className="p-2.5 bg-[#6b1535] rounded-t-xl">
-                <div className="relative overflow-hidden rounded-md" style={{ height: 210 }}>
-                  <Image
-                    src={p.image}
-                    alt={p.name}
-                    fill
-                    className="object-cover hover:scale-105 transition-transform duration-500"
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                  />
-                </div>
+              {/* Image */}
+              <div className="relative overflow-hidden" style={{ height: 220 }}>
+                <Image
+                  src={p.image}
+                  alt={p.name}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                />
+                {/* Tag */}
+                <span className="absolute top-3 left-3 bg-[#8b1a4a] text-white text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full">
+                  {p.type}
+                </span>
               </div>
 
               {/* Content */}
-              <div className="p-5 flex flex-col gap-3 flex-1">
-                <h3 className={`text-xl font-semibold ${p.highlight ? "text-[#8b1a4a]" : "text-gray-800"}`}>
-                  {p.name}
-                </h3>
+              <div className="p-6 flex flex-col gap-4 flex-1">
+
+                <h3 className="text-lg font-bold text-gray-900">{p.name}</h3>
+                <div className="w-8 h-0.5 bg-[#8b1a4a]" />
 
                 {/* Location */}
-                <div>
-                  <div className="flex items-start gap-2 mb-2">
-                    <LocationIcon />
-                    <span className="text-gray-600 text-sm">
-                      <span className="font-medium text-gray-700">Location: </span>
-                      {p.location}
-                    </span>
-                  </div>
-                  <div className="border-b border-[#8b1a4a]/30" />
+                <div className="flex items-start gap-2">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#8b1a4a" className="shrink-0 mt-0.5">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+                    <circle cx="12" cy="9" r="2.5" fill="white" />
+                  </svg>
+                  <span className="text-gray-500 text-sm leading-relaxed">{p.location}</span>
                 </div>
 
                 {/* Price */}
-                <div>
-                  <div className="flex items-start gap-2 mb-2">
-                    <PriceIcon />
-                    <span className="text-gray-600 text-sm">
-                      <span className="font-medium text-gray-700">Price: </span>{p.price}
-                    </span>
-                  </div>
-                  <div className="border-b border-[#8b1a4a]/30" />
+                <div className="flex items-center gap-2">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="shrink-0">
+                    <circle cx="12" cy="12" r="9" stroke="#8b1a4a" strokeWidth="1.8" />
+                    <path d="M9 10h4a2 2 0 010 4H9v-4zM9 14h5" stroke="#8b1a4a" strokeWidth="1.6" strokeLinecap="round" />
+                    <line x1="12" y1="8" x2="12" y2="16" stroke="#8b1a4a" strokeWidth="1.4" strokeLinecap="round" />
+                  </svg>
+                  <span className="text-gray-700 text-sm font-semibold">{p.price}</span>
                 </div>
 
-                {/* Type */}
-                <div>
-                  <div className="flex items-start gap-2 mb-2">
-                    <HomeIcon />
-                    <span className="text-gray-600 text-sm">
-                      <span className="font-medium text-gray-700">Type: </span>
-                      <span className="inline-block border border-gray-400 text-gray-700 text-xs px-2 py-0.5 rounded ml-1">
-                        {p.type}
-                      </span>
+                {/* Property Types */}
+                <div className="flex flex-wrap gap-2 mt-auto">
+                  {p.propertyTypes.map((pt) => (
+                    <span
+                      key={pt}
+                      className="border border-[#8b1a4a]/40 text-[#8b1a4a] text-xs font-semibold px-3 py-1 rounded-full"
+                    >
+                      {pt}
                     </span>
-                  </div>
-                  <div className="border-b border-[#8b1a4a]/30" />
-                </div>
-
-                {/* Property Type */}
-                <div>
-                  <div className="flex items-start gap-2 mb-2">
-                    <HomeIcon />
-                    <div>
-                      <span className="font-medium text-gray-700 text-sm">Property Type: </span>
-                      <div className="flex flex-wrap gap-1.5 mt-1">
-                        {p.propertyTypes.map((pt) => (
-                          <span
-                            key={pt}
-                            className="inline-block border border-gray-400 text-gray-700 text-xs px-2 py-0.5 rounded"
-                          >
-                            {pt}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="border-b border-[#8b1a4a]/30" />
+                  ))}
                 </div>
 
                 {/* Button */}
-                <div className="mt-auto pt-2">
-                  <button className="inline-flex items-center gap-2 bg-[#6b1535] text-white text-xs font-bold uppercase tracking-widest px-5 py-3 rounded hover:bg-[#8b1a4a] transition-colors">
-                    VIEW DETAILS
-                    <svg width="14" height="14" fill="none" viewBox="0 0 24 24">
-                      <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </button>
-                </div>
+                <button className="mt-2 w-full flex items-center justify-center gap-2 bg-[#8b1a4a] text-white text-xs font-bold uppercase tracking-widest py-3 rounded-xl hover:bg-[#6b1535] transition-colors">
+                  View Details
+                  <svg width="13" height="13" fill="none" viewBox="0 0 24 24">
+                    <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </button>
               </div>
             </div>
           ))}

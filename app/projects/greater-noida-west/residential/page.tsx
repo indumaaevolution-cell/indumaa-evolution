@@ -9,7 +9,7 @@ const residentialProjects = [
   {
     name: "Gaurs The Islands",
     slug: "gaurs-the-islands",
-    image: "/image copy 13.png",
+    image: "/image copy 120.png",
     location: "Sector 4, Greater Noida West, Uttar Pradesh 201306",
     price: "On Request",
     type: "Residential",
@@ -17,7 +17,7 @@ const residentialProjects = [
   {
     name: "Gulshan One29",
     slug: "gulshan-one29",
-    image: "/image copy 14.png",
+    image: "/image copy 121.png",
     location: "Sector 129, Noida, Uttar Pradesh 201304",
     price: "On Request",
     type: "Residential",
@@ -61,10 +61,10 @@ function HomeIcon() {
 
 export default function GreaterNoidaWestResidentialPage() {
   return (
-    <main className="bg-white min-h-screen">
+    <main className="bg-[#f8f5ed] min-h-screen">
 
       {/* ── Hero ── */}
-      <div className="relative w-full overflow-hidden h-48 sm:h-72 md:h-[440px]">
+      <div className="relative w-full overflow-hidden h-[500px] sm:h-[600px] md:h-[750px]">
         <Image
           src="/image copy 13.png"
           alt="Greater Noida West Residential Projects"

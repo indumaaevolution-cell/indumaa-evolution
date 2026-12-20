@@ -7,7 +7,7 @@ import Image from "next/image";
 const subProjects = [
   {
     name: "Azizi Venice",
-    image: "/image copy 2.png",
+    image: "/image copy 110.png",
     community: "Dubai South - Azizi Venice",
     price: "From AED 655K",
     propertyTypes: "STUDIO, 1, 2 & 3 BEDROOMS",
@@ -15,7 +15,7 @@ const subProjects = [
   },
   {
     name: "Azizi Milan",
-    image: "/image copy 3.png",
+    image: "/image copy 111.png",
     community: "Azizi Milan",
     price: "From AED 579K",
     propertyTypes: "STUDIO, 1, 2 & 3 BEDROOMS",
@@ -23,7 +23,7 @@ const subProjects = [
   },
   {
     name: "Burz Azizi",
-    image: "/image copy.png",
+    image: "/image copy 112.png",
     community: null,
     location: "8th Floor Conrad Sales Office Tower, behind Conrad Hotel, Sheikh Zayed Road, Dubai, UAE",
     price: "On Request",
@@ -78,9 +78,9 @@ export default function AziziPage() {
     <main className="bg-white min-h-screen">
 
       {/* ══ 1. HERO ══════════════════════════════════════════════════════════════ */}
-      <div className="relative w-full overflow-hidden h-48 sm:h-72 md:h-[420px]">
+      <div className="relative w-full overflow-hidden h-[500px] sm:h-[600px] md:h-[750px]">
         <Image
-          src="/image copy 2.png"
+          src="/image copy 109.png"
           alt="Azizi – Dubai"
           fill
           className="object-cover object-center"

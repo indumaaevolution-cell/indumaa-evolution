@@ -237,10 +237,10 @@ export default function OmaxeEstatePage() {
   const next = () => setSlide((s) => (s + 1) % sliderImages.length);
 
   return (
-    <main className="bg-white min-h-screen">
+    <main className="bg-[#f8f5ed] min-h-screen">
 
       {/* ══ 1. HERO ══════════════════════════════════════════════════════════════ */}
-      <div className="relative w-full overflow-hidden h-48 sm:h-72 md:h-[420px]">
+      <div className="relative w-full overflow-hidden h-[500px] sm:h-[600px] md:h-[750px]">
         <Image
           src="/image copy 15.png"
           alt="Omaxe Estate – Delhi"

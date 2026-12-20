@@ -6,8 +6,8 @@ import Image from "next/image";
 
 // ─── Slider images ─────────────────────────────────────────────────────────────
 const sliderImages = [
-  "/image copy 41.png",
-  "/image copy 43.png",
+  "/image copy 127.png",
+  "/image copy 128.png",
   "/image copy 41.png",
 ];
 
@@ -229,12 +229,12 @@ export default function AceEditPage() {
   const next = () => setSlide((s) => (s + 1) % sliderImages.length);
 
   return (
-    <main className="bg-white min-h-screen">
+    <main className="bg-[#f8f5ed] min-h-screen">
 
       {/* ══ 1. HERO ══════════════════════════════════════════════════════════════ */}
-      <div className="relative w-full overflow-hidden h-48 sm:h-72 md:h-[420px]">
+      <div className="relative w-full overflow-hidden h-[500px] sm:h-[600px] md:h-[750px]">
         <Image
-          src="/image copy 15.png"
+          src="/image copy 126.png"
           alt="ACE Edit – Yamuna Expressway"
           fill
           className="object-cover object-top"

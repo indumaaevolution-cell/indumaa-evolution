@@ -5,14 +5,14 @@ import Image from "next/image";
 import Link from "next/link";
 
 export default function ContactPage() {
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
   const [sent, setSent] = useState(false);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (form.name && form.email && form.message) {
       setSent(true);
-      setForm({ name: "", email: "", message: "" });
+      setForm({ name: "", email: "", phone: "", message: "" });
     }
   }
 
@@ -20,47 +20,15 @@ export default function ContactPage() {
     <main className="w-full font-sans">
 
       {/* ── Hero Banner ── */}
-      <section className="relative w-full h-[400px] sm:h-[580px] flex items-center justify-center overflow-hidden">
-        {/* dark overlay */}
-        <div className="absolute inset-0 bg-black/60 z-10" />
+      <section className="relative w-full h-[400px] sm:h-[580px] overflow-hidden">
+        <div className="absolute inset-0 bg-black/20 z-10" />
         <Image
-          src="/image.png"
+          src="/image copy 76.png"
           alt="Contact Us"
           fill
           className="object-cover object-center"
           priority
         />
-        {/* icons + title */}
-        <div className="relative z-20 flex flex-col items-center gap-4 px-4">
-          <div className="flex items-center gap-6 sm:gap-12">
-            {/* Phone icon */}
-            <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-full border-2 border-white/60 flex items-center justify-center">
-              <svg width="24" height="24" fill="none" stroke="white" strokeWidth="1.8" viewBox="0 0 24 24">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.26h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.74a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16l.27.92z" />
-              </svg>
-            </div>
-            {/* Mail icon — large center */}
-            <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-full border-2 border-white/80 flex items-center justify-center bg-white/10 backdrop-blur-sm">
-              <svg width="36" height="36" fill="none" stroke="white" strokeWidth="1.5" viewBox="0 0 24 24">
-                <rect x="2" y="4" width="20" height="16" rx="2" />
-                <path d="M2 7l10 7 10-7" />
-              </svg>
-            </div>
-            {/* At icon */}
-            <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-full border-2 border-white/60 flex items-center justify-center">
-              <svg width="24" height="24" fill="none" stroke="white" strokeWidth="1.8" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="4" />
-                <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94" />
-              </svg>
-            </div>
-          </div>
-          <h1 className="text-white text-3xl sm:text-4xl md:text-5xl font-semibold tracking-wide drop-shadow-lg text-center">
-            Contact Us
-          </h1>
-          <div className="w-6 h-10 rounded-full border-2 border-white/50 flex items-start justify-center pt-2 mt-1">
-            <div className="w-1 h-2 bg-white/70 rounded-full animate-bounce" />
-          </div>
-        </div>
       </section>
 
       {/* ── Breadcrumb ── */}
@@ -83,42 +51,42 @@ export default function ContactPage() {
         <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
 
           {/* Card 1 — Our Location */}
-          <div className="bg-[#1e2235] rounded-xl p-6 flex flex-col gap-3">
+          <div className="bg-[#f8f5ed] rounded-xl p-6 flex flex-col gap-3 border border-gray-200">
             <div className="flex items-center justify-between">
-              <h3 className="text-[#b5245a] font-semibold text-base">Our Location</h3>
+              <h3 className="text-[#b5245a] font-semibold text-base">CORPORATE OFFICE</h3>
               <div className="w-px h-5 bg-[#b5245a]/40" />
             </div>
-            <div className="flex items-start gap-3 text-gray-300 text-sm leading-relaxed">
+            <div className="flex items-start gap-3 text-black font-bold text-sm leading-relaxed">
               <svg className="shrink-0 mt-0.5" width="18" height="18" fill="none" stroke="#b5245a" strokeWidth="2" viewBox="0 0 24 24">
                 <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
                 <circle cx="12" cy="10" r="3" />
               </svg>
-              <p>NX-ONE T3 B-708 TECHZONE IV<br />GRENO WEST NOIDA EXTENTION<br />201306 UTTAR PRADESH</p>
+              <p>Office A-252, Grandthum,<br />Techzone IV Greater Noida West<br />Uttar Pradesh 201306</p>
             </div>
           </div>
 
           {/* Card 2 — Patna Corporate Office */}
-          <div className="bg-[#1e2235] rounded-xl p-6 flex flex-col gap-3">
+          <div className="bg-[#f8f5ed] rounded-xl p-6 flex flex-col gap-3 border border-gray-200">
             <div className="flex items-center justify-between">
-              <h3 className="text-[#b5245a] font-semibold text-base">PATNA - Corporate Office</h3>
+              <h3 className="text-[#b5245a] font-semibold text-base">PATNA OFFICE</h3>
               <div className="w-px h-5 bg-[#b5245a]/40" />
             </div>
-            <div className="flex items-start gap-3 text-gray-300 text-sm leading-relaxed">
+            <div className="flex items-start gap-3 text-black font-bold text-sm leading-relaxed">
               <svg className="shrink-0 mt-0.5" width="18" height="18" fill="none" stroke="#b5245a" strokeWidth="2" viewBox="0 0 24 24">
                 <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
                 <circle cx="12" cy="10" r="3" />
               </svg>
-              <p>508 HARINIWAS DAKBANGLOW<br />ROAD PATNA BIHAR - 800001</p>
+              <p>Office No. 508, Hariniwas<br />Dak Bunglow Road, Patna, Bihar</p>
             </div>
           </div>
 
           {/* Card 3 — Dubai */}
-          <div className="bg-[#1e2235] rounded-xl p-6 flex flex-col gap-3">
+          <div className="bg-[#f8f5ed] rounded-xl p-6 flex flex-col gap-3 border border-gray-200">
             <div className="flex items-center justify-between">
-              <h3 className="text-[#b5245a] font-semibold text-base">DUBAI</h3>
+              <h3 className="text-[#b5245a] font-semibold text-base">DUBAI OFFICE</h3>
               <div className="w-px h-5 bg-[#b5245a]/40" />
             </div>
-            <div className="flex items-start gap-3 text-gray-300 text-sm leading-relaxed">
+            <div className="flex items-start gap-3 text-black font-bold text-sm leading-relaxed">
               <svg className="shrink-0 mt-0.5" width="18" height="18" fill="none" stroke="#b5245a" strokeWidth="2" viewBox="0 0 24 24">
                 <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
                 <circle cx="12" cy="10" r="3" />
@@ -128,31 +96,31 @@ export default function ContactPage() {
           </div>
 
           {/* Card 4 — Our Phone */}
-          <div className="bg-[#1e2235] rounded-xl p-6 flex flex-col gap-3">
+          <div className="bg-[#f8f5ed] rounded-xl p-6 flex flex-col gap-3 border border-gray-200">
             <div className="flex items-center justify-between">
               <h3 className="text-[#b5245a] font-semibold text-base">Our Phone</h3>
               <div className="w-px h-5 bg-[#b5245a]/40" />
             </div>
-            <div className="flex items-center gap-3 text-gray-300 text-sm">
+            <div className="flex items-center gap-3 text-black font-bold text-sm">
               <svg className="shrink-0" width="18" height="18" fill="none" stroke="#b5245a" strokeWidth="2" viewBox="0 0 24 24">
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.26h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.74a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16l.27.92z" />
               </svg>
-              <a href="tel:+919990347428" className="hover:text-white transition-colors">+91 9990347428</a>
+              <a href="tel:+919990347428" className="hover:text-[#b5245a] transition-colors">+91 9990347428</a>
             </div>
           </div>
 
           {/* Card 5 — Our Mail */}
-          <div className="bg-[#1e2235] rounded-xl p-6 flex flex-col gap-3">
+          <div className="bg-[#f8f5ed] rounded-xl p-6 flex flex-col gap-3 border border-gray-200">
             <div className="flex items-center justify-between">
               <h3 className="text-[#b5245a] font-semibold text-base">Our Mail</h3>
               <div className="w-px h-5 bg-[#b5245a]/40" />
             </div>
-            <div className="flex items-center gap-3 text-gray-300 text-sm">
+            <div className="flex items-center gap-3 text-black font-bold text-sm">
               <svg className="shrink-0" width="18" height="18" fill="none" stroke="#b5245a" strokeWidth="2" viewBox="0 0 24 24">
                 <rect x="2" y="4" width="20" height="16" rx="2" />
                 <path d="M2 7l10 7 10-7" />
               </svg>
-              <a href="mailto:info@indumaaevolution.com" className="hover:text-white transition-colors">
+              <a href="mailto:info@indumaaevolution.com" className="hover:text-[#b5245a] transition-colors">
                 info@indumaaevolution.com
               </a>
             </div>
@@ -203,6 +171,14 @@ export default function ContactPage() {
                     className="border border-gray-200 rounded-md px-4 py-3 text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:border-[#b5245a] transition-colors"
                   />
                 </div>
+                <input
+                  type="tel"
+                  placeholder="Phone Number *"
+                  value={form.phone}
+                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                  required
+                  className="border border-gray-200 rounded-md px-4 py-3 text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:border-[#b5245a] transition-colors"
+                />
                 <textarea
                   placeholder="Your Message:"
                   value={form.message}

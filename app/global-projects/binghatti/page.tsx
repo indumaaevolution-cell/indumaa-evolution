@@ -6,9 +6,9 @@ import Image from "next/image";
 
 // ─── Slider images ─────────────────────────────────────────────────────────────
 const sliderImages = [
-  "/image copy 6.png",
-  "/image copy 7.png",
-  "/image copy 8.png",
+  "/image copy 102.png",
+  "/image copy 103.png",
+  "/image copy 104.png",
 ];
 
 // ─── Amenities ────────────────────────────────────────────────────────────────
@@ -90,9 +90,9 @@ export default function BinghattiPage() {
     <main className="bg-white min-h-screen">
 
       {/* ══ 1. HERO ══════════════════════════════════════════════════════════════ */}
-      <div className="relative w-full overflow-hidden h-48 sm:h-72 md:h-[400px]">
+      <div className="relative w-full overflow-hidden h-[500px] sm:h-[600px] md:h-[750px]">
         <Image
-          src="/image copy 6.png"
+          src="/image copy 102.png"
           alt="Binghatti – Dubai"
           fill
           className="object-cover object-center"
@@ -199,9 +199,9 @@ export default function BinghattiPage() {
               <h2 className="text-2xl font-bold text-gray-800">Room Amenities</h2>
               <div className="w-10 h-0.5 bg-[#8b1a4a]" />
             </div>
-            <div className="grid grid-cols-3 gap-5">
+            <div className="grid grid-cols-3 gap-3">
               {amenities.map((a) => (
-                <div key={a} className="flex flex-col items-center justify-center gap-4 py-8 px-3 rounded-xl border border-gray-200 hover:border-[#8b1a4a]/30 hover:shadow-sm transition-all bg-gray-50">
+                <div key={a} className="flex flex-col items-center justify-center gap-2 py-4 px-3 rounded-xl border border-gray-200 hover:border-[#8b1a4a]/30 hover:shadow-sm transition-all bg-gray-50">
                   <AmenityIcon label={a} />
                   <span className="text-[9px] font-bold tracking-widest text-gray-500 text-center leading-tight uppercase">{a}</span>
                 </div>

@@ -12,6 +12,8 @@ const awards = [
     sub: "Startup India, Govt. of India",
   },
   {
+
+    
     id: 2,
     src: "/cert2.jpg",
     alt: "Certificate of Incorporation - Ministry of Corporate Affairs",
@@ -31,7 +33,7 @@ export default function AwardsSection() {
   const [lightbox, setLightbox] = useState<string | null>(null);
 
   return (
-    <section className="w-full bg-[#1a1a2e] py-16 px-6 relative overflow-hidden">
+    <section className="w-full bg-[#f8f5ed] py-16 px-6 relative overflow-hidden">
       {/* Top diamond divider */}
       <div className="flex justify-center mb-10">
         <span
@@ -44,24 +46,23 @@ export default function AwardsSection() {
       <div className="max-w-7xl mx-auto text-center mb-12">
         {/* Decorative lines */}
         <div className="flex items-center justify-center gap-4 mb-2">
-          <div className="flex-1 max-w-[80px] h-px bg-gradient-to-r from-transparent to-[#c8a96e]/50" />
+          <div className="flex-1 max-w-[80px] h-px bg-gradient-to-r from-transparent to-[#b5245a]/50" />
           <span
-            className="text-[#c8a96e]/40 text-xs tracking-[0.4em] uppercase font-light"
+            className="text-[#b5245a] text-xs tracking-[0.4em] uppercase font-light"
             style={{ fontFamily: "var(--font-lexend)" }}
           >
             Excellence
           </span>
-          <div className="flex-1 max-w-[80px] h-px bg-gradient-to-l from-transparent to-[#c8a96e]/50" />
+          <div className="flex-1 max-w-[80px] h-px bg-gradient-to-l from-transparent to-[#b5245a]/50" />
         </div>
 
-        <h2 className="text-xl sm:text-3xl md:text-5xl font-bold italic tracking-wide text-[#c8a96e]"
+        <h2 className="text-xl sm:text-3xl md:text-5xl font-bold italic tracking-wide text-[#b5245a]"
           style={{
             fontFamily: "var(--font-lexend)",
-            textShadow: "0 0 40px rgba(200,169,110,0.2)",
           }}
         >
           Awards{" "}
-          <span className="not-italic text-white/90 font-light">&amp;</span>{" "}
+          <span className="not-italic text-[#b5245a] font-light">&amp;</span>{" "}
           Recognition
         </h2>
 
@@ -81,7 +82,7 @@ export default function AwardsSection() {
         {awards.map((award) => (
           <div
             key={award.id}
-            className="group relative rounded-2xl overflow-hidden shadow-xl cursor-pointer bg-white/5"
+            className="group relative rounded-2xl overflow-hidden shadow-xl cursor-pointer bg-white"
             onClick={() => setLightbox(award.src)}
           >
             {/* Fixed aspect ratio box — A4 proportions, no cropping */}
@@ -96,9 +97,9 @@ export default function AwardsSection() {
               />
             </div>
             {/* Always visible label at bottom */}
-            <div className="px-4 py-3 bg-black/40">
+            <div className="px-4 py-3 bg-gray-50 border-t border-gray-100">
               <p className="text-[#c8a96e] font-semibold text-sm">{award.label}</p>
-              <p className="text-gray-300 text-xs mt-0.5">{award.sub}</p>
+              <p className="text-gray-500 text-xs mt-0.5">{award.sub}</p>
             </div>
             {/* Border glow */}
             <div className="absolute inset-0 rounded-2xl ring-1 ring-white/10 group-hover:ring-[#b5245a]/60 transition-all duration-300 pointer-events-none" />
@@ -123,6 +124,8 @@ export default function AwardsSection() {
               style={{
                 maxWidth: "90vw",
                 maxHeight: "90vh",
+                width: "auto",
+                height: "auto",
                 objectFit: "contain",
                 borderRadius: "12px",
                 boxShadow: "0 25px 60px rgba(0,0,0,0.8)",
@@ -130,7 +133,7 @@ export default function AwardsSection() {
             />
             <button
               onClick={() => setLightbox(null)}
-              className="absolute -top-4 -right-4 w-9 h-9 bg-[#b5245a] rounded-full text-white flex items-center justify-center hover:bg-white hover:text-[#b5245a] transition-colors text-lg font-bold"
+              className="absolute top-4 right-4 w-9 h-9 bg-[#b5245a] rounded-full text-white flex items-center justify-center hover:bg-white hover:text-[#b5245a] transition-colors text-lg font-bold"
             >
               ×
             </button>

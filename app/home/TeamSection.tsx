@@ -5,53 +5,48 @@ import Image from "next/image";
 
 const team = [
   {
-    name: "Shubhendra Singh",
+    name: "Manoj Chaudhhary",
     role: "Director-Sales",
-    img: "/aw2.jpeg",
+    img: "/image copy 89.png",
   },
   {
-    name: "Awadesh Kumar",
-    role: "VP-Sales",
-    img: "/aw2.jpeg",
+    name: "Ashish Rathee",
+    role: "Team Leader",
+    img: "/image copy 87.png",
   },
   {
-    name: "Priya Sharma",
-    role: "Head-Marketing",
-    img: "/aw2.jpeg",
-  },
-  {
-    name: "Rahul Verma",
+    name: "Shivansh Sharma",
     role: "Sales Manager",
-    img: "/aw2.jpeg",
+    img: "/image copy 88.png",
   },
   {
-    name: "Neha Gupta",
+    name: "Shreya Chaurasia",
     role: "Client Relations",
-    img: "/aw2.jpeg",
+    img: "/image copy 90.png",
   },
   {
-    name: "Amit Khanna",
-    role: "Property Advisor",
-    img: "/aw2.jpeg",
+    name: "Babita Rajput",
+    role: "Sales Manager",
+    img: "/image copy 91.png",
   },
 ];
 
 const VISIBLE_DESKTOP = 4;
-const VISIBLE_MOBILE = 1;
+const TOTAL_TEAM = team.length;
 
 export default function TeamSection() {
   const [start, setStart] = useState(0);
 
-  // Desktop controls
-  const prevDesktop = () => setStart((s) => Math.max(0, s - 1));
-  const nextDesktop = () => setStart((s) => Math.min(team.length - VISIBLE_DESKTOP, s + 1));
+  const totalDotsDesktop = TOTAL_TEAM - VISIBLE_DESKTOP + 1;
 
-  // Mobile controls
-  const prevMobile = () => setStart((s) => Math.max(0, s - 1));
-  const nextMobile = () => setStart((s) => Math.min(team.length - 1, s + 1));
+  // Circular controls — both desktop and mobile share same start
+  const prevDesktop = () => setStart((s) => (s - 1 + totalDotsDesktop) % totalDotsDesktop);
+  const nextDesktop = () => setStart((s) => (s + 1) % totalDotsDesktop);
+
+  const prevMobile = () => setStart((s) => (s - 1 + TOTAL_TEAM) % TOTAL_TEAM);
+  const nextMobile = () => setStart((s) => (s + 1) % TOTAL_TEAM);
 
   const visibleDesktop = team.slice(start, start + VISIBLE_DESKTOP);
-  const totalDotsDesktop = team.length - VISIBLE_DESKTOP + 1;
 
   return (
     <section className="w-full bg-white py-0 overflow-hidden">
@@ -90,9 +85,8 @@ export default function TeamSection() {
           <div className="flex lg:hidden items-center gap-2 w-full">
             <button
               onClick={prevMobile}
-              disabled={start === 0}
               aria-label="Previous"
-              className="shrink-0 w-9 h-9 rounded-full bg-[#b5245a] flex items-center justify-center text-white hover:bg-[#8f1a46] disabled:opacity-30 transition-colors z-10"
+              className="shrink-0 w-9 h-9 rounded-full bg-[#b5245a] flex items-center justify-center text-white hover:bg-[#8f1a46] transition-colors z-10"
             >
               <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                 <path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
@@ -115,9 +109,8 @@ export default function TeamSection() {
 
             <button
               onClick={nextMobile}
-              disabled={start >= team.length - 1}
               aria-label="Next"
-              className="shrink-0 w-9 h-9 rounded-full bg-[#b5245a] flex items-center justify-center text-white hover:bg-[#8f1a46] disabled:opacity-30 transition-colors z-10"
+              className="shrink-0 w-9 h-9 rounded-full bg-[#b5245a] flex items-center justify-center text-white hover:bg-[#8f1a46] transition-colors z-10"
             >
               <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                 <path d="M9 18l6-6-6-6" strokeLinecap="round" strokeLinejoin="round" />
@@ -129,9 +122,8 @@ export default function TeamSection() {
           <div className="hidden lg:flex items-center gap-2 w-full">
             <button
               onClick={prevDesktop}
-              disabled={start === 0}
               aria-label="Previous team members"
-              className="shrink-0 w-9 h-9 rounded-full bg-[#b5245a] flex items-center justify-center text-white hover:bg-[#8f1a46] disabled:opacity-30 transition-colors z-10 mx-2"
+              className="shrink-0 w-9 h-9 rounded-full bg-[#b5245a] flex items-center justify-center text-white hover:bg-[#8f1a46] transition-colors z-10 mx-2"
             >
               <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                 <path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
@@ -141,7 +133,7 @@ export default function TeamSection() {
             <div className="flex gap-3 flex-1 overflow-hidden">
               {visibleDesktop.map((member, i) => (
                 <div
-                  key={member.name}
+                  key={`${member.name}-${start + i}`}
                   className="flex-1 min-w-0 relative rounded-2xl overflow-hidden"
                   style={{ minHeight: "320px", background: "#f4c2b0" }}
                 >
@@ -152,21 +144,18 @@ export default function TeamSection() {
                     style={{ objectFit: "cover", objectPosition: "top center" }}
                     sizes="25vw"
                   />
-                  {i < 2 && (
-                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur-sm px-4 py-2 rounded text-center shadow-sm whitespace-nowrap">
-                      <p className="text-[#b5245a] text-xs font-semibold">{member.name}</p>
-                      <p className="text-gray-600 text-xs">{member.role}</p>
-                    </div>
-                  )}
+                  <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur-sm px-4 py-2 rounded text-center shadow-sm whitespace-nowrap">
+                    <p className="text-[#b5245a] text-xs font-semibold">{member.name}</p>
+                    <p className="text-gray-600 text-xs">{member.role}</p>
+                  </div>
                 </div>
               ))}
             </div>
 
             <button
               onClick={nextDesktop}
-              disabled={start >= team.length - VISIBLE_DESKTOP}
               aria-label="Next team members"
-              className="shrink-0 w-9 h-9 rounded-full bg-[#b5245a] flex items-center justify-center text-white hover:bg-[#8f1a46] disabled:opacity-30 transition-colors z-10 mx-2"
+              className="shrink-0 w-9 h-9 rounded-full bg-[#b5245a] flex items-center justify-center text-white hover:bg-[#8f1a46] transition-colors z-10 mx-2"
             >
               <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                 <path d="M9 18l6-6-6-6" strokeLinecap="round" strokeLinejoin="round" />

@@ -51,29 +51,50 @@ export default function AboutPage() {
 
       {/* ── Hero Banner ── */}
       <section className="relative w-full h-[400px] sm:h-[580px] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-black/60 z-10" />
+        <div className="absolute inset-0 bg-black/55 z-10" />
         <Image
-          src="/image.png"
+          src="/image copy 77.png"
           alt="About Us"
           fill
           className="object-cover object-center"
           priority
         />
-        {/* network dots overlay */}
-        <div className="absolute inset-0 z-10 opacity-30"
-          style={{
-            backgroundImage: `radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1px)`,
-            backgroundSize: "40px 40px",
-          }}
-        />
-        <div className="relative z-20 flex flex-col items-center gap-5">
-          <h1 className="text-white text-4xl md:text-5xl font-light tracking-wide drop-shadow-lg">
+        {/* bokeh light dots overlay */}
+        <div className="absolute inset-0 z-10 pointer-events-none overflow-hidden">
+          {[
+            { cx: "15%", cy: "40%", r: 60, op: 0.12 },
+            { cx: "25%", cy: "65%", r: 40, op: 0.1 },
+            { cx: "70%", cy: "30%", r: 80, op: 0.1 },
+            { cx: "80%", cy: "60%", r: 50, op: 0.12 },
+            { cx: "50%", cy: "20%", r: 35, op: 0.08 },
+            { cx: "90%", cy: "80%", r: 45, op: 0.09 },
+          ].map((dot, i) => (
+            <div
+              key={i}
+              className="absolute rounded-full"
+              style={{
+                left: dot.cx,
+                top: dot.cy,
+                width: dot.r * 2,
+                height: dot.r * 2,
+                transform: "translate(-50%, -50%)",
+                background: `radial-gradient(circle, rgba(255,180,100,${dot.op}) 0%, transparent 70%)`,
+              }}
+            />
+          ))}
+        </div>
+
+        <div className="relative z-20 flex flex-col items-center gap-4">
+          <h1
+            className="text-white text-4xl md:text-5xl font-light tracking-wide drop-shadow-lg"
+            style={{ fontFamily: "Georgia, serif" }}
+          >
             About Us
           </h1>
-          <div className="w-12 h-px bg-white/50" />
+          <div className="w-16 h-px bg-white/40" />
           {/* scroll indicator */}
-          <div className="w-6 h-10 rounded-full border-2 border-white/50 flex items-start justify-center pt-2 mt-2">
-            <div className="w-1 h-2 bg-white/70 rounded-full animate-bounce" />
+          <div className="w-6 h-10 rounded-full border-2 border-white/40 flex items-start justify-center pt-2 mt-3">
+            <div className="w-1 h-2 bg-white/60 rounded-full animate-bounce" />
           </div>
         </div>
       </section>
@@ -94,7 +115,7 @@ export default function AboutPage() {
       </div>
 
       {/* ── Company Info Section ── */}
-      <section className="bg-white py-20 px-6 relative overflow-hidden">
+      <section className="bg-[#f8f5ed] py-20 px-6 relative overflow-hidden">
         {/* faint India map watermark */}
         <div className="absolute right-0 top-0 w-1/2 h-full opacity-5 pointer-events-none select-none flex items-center justify-end pr-10">
           <svg viewBox="0 0 400 500" width="400" height="500" fill="#b5245a">
@@ -146,7 +167,7 @@ export default function AboutPage() {
       </section>
 
       {/* ── Founder Section ── */}
-      <section className="bg-white py-16 px-6 relative overflow-hidden">
+      <section className="bg-[#f8f5ed] py-16 px-6 relative overflow-hidden">
         {/* faint India map watermark left */}
         <div className="absolute left-0 top-0 w-1/2 h-full opacity-5 pointer-events-none select-none flex items-center justify-start pl-10">
           <svg viewBox="0 0 400 500" width="400" height="500" fill="#b5245a">
@@ -159,7 +180,7 @@ export default function AboutPage() {
           <div className="relative">
             <div className="rounded-2xl overflow-hidden shadow-2xl">
               <Image
-                src="/own2.jpeg"
+                src="/image.png"
                 alt="Mr. Manish Singh - CEO & Founder"
                 width={600}
                 height={700}
@@ -212,15 +233,26 @@ export default function AboutPage() {
       {/* ── Why Only Indumaa Evolution ── */}
       <section className="bg-gray-50 py-20 px-6">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-[#1a1a2e] text-3xl md:text-4xl font-bold text-center mb-14">
-            Why Only indumaa evolution?
-          </h2>
+          <div className="text-center mb-14">
+            <div className="inline-flex items-center gap-3 mb-3">
+              <div className="w-8 h-px bg-[#b5245a]" />
+              <p className="text-[#b5245a] text-sm font-semibold tracking-widest uppercase">Why Choose Us</p>
+              <div className="w-8 h-px bg-[#b5245a]" />
+            </div>
+            <h2 className="text-[#1a1a2e] text-3xl md:text-4xl font-bold"
+              style={{ fontFamily: "var(--font-playfair)" }}>
+              Why Only <span className="text-[#b5245a]">Indumaa Evolution</span>?
+            </h2>
+            <p className="text-gray-500 text-sm mt-3 max-w-xl mx-auto">
+              Trusted by thousands of clients across India and Dubai for unmatched real estate expertise.
+            </p>
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {whyCards.map((card) => (
               <div
                 key={card.num}
-                className="bg-white rounded-xl p-8 shadow-sm border border-gray-100 relative group hover:shadow-md transition-shadow"
+                className="bg-[#f8f5ed] rounded-2xl p-8 shadow-sm border border-[#e8e0d0] relative group hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
               >
                 {/* opening quote */}
                 <div className="text-[#b5245a] text-4xl font-black leading-none mb-4" style={{ fontFamily: "Georgia, serif" }}>
@@ -232,20 +264,21 @@ export default function AboutPage() {
                   {card.icon}
                 </div>
 
-                <h3 className="text-[#1a1a2e] font-bold text-base text-center mb-3">
+                <h3 className="text-[#1a1a2e] font-bold text-lg text-center mb-3"
+                  style={{ fontFamily: "var(--font-playfair)" }}>
                   {card.title}
                 </h3>
 
-                <p className="text-gray-500 text-sm leading-relaxed text-center italic">
+                <p className="text-gray-600 text-sm leading-relaxed text-center">
                   {card.desc}
                 </p>
 
                 {/* bottom row */}
-                <div className="flex items-center justify-between mt-6">
-                  <span className="text-gray-300 font-bold text-sm">{card.num}.</span>
+                <div className="flex items-center justify-between mt-6 pt-4 border-t border-[#e8e0d0]">
+                  <span className="text-[#b5245a] font-bold text-sm">{card.num}.</span>
                   <div className="flex gap-1">
                     {[...Array(5)].map((_, i) => (
-                      <span key={i} className="w-1.5 h-1.5 rounded-full bg-[#b5245a]/30" />
+                      <span key={i} className="w-1.5 h-1.5 rounded-full bg-[#b5245a]/40" />
                     ))}
                   </div>
                   <div className="text-[#b5245a] text-xl font-black leading-none" style={{ fontFamily: "Georgia, serif" }}>

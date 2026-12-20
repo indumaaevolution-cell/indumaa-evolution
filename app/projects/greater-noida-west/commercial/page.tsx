@@ -69,10 +69,10 @@ function HomeIcon() {
 
 export default function GreaterNoidaWestCommercialPage() {
   return (
-    <main className="bg-white min-h-screen">
+    <main className="bg-[#f8f5ed] min-h-screen">
 
       {/* ── Hero ── */}
-      <div className="relative w-full overflow-hidden h-64 sm:h-96 md:h-[580px]">
+      <div className="relative w-full overflow-hidden h-[500px] sm:h-[600px] md:h-[750px]">
         <Image
           src="/image copy 10.png"
           alt="Greater Noida West Commercial Projects"

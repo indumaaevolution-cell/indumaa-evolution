@@ -1,3 +1,45 @@
+"use client";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+function useCountUp(target: number, duration: number = 1800, start: boolean = false) {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    if (!start) return;
+    let startTime: number | null = null;
+    const step = (timestamp: number) => {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setCount(Math.floor(eased * target));
+      if (progress < 1) requestAnimationFrame(step);
+      else setCount(target);
+    };
+    requestAnimationFrame(step);
+  }, [start, target, duration]);
+  return count;
+}
+
+const stats = [
+  { num: 10, suffix: "+", label: "Years Experience" },
+  { num: 500, suffix: "+", label: "Happy Clients" },
+  { num: 50, suffix: "+", label: "Projects Delivered" },
+  { num: 2, suffix: "", label: "Countries: India & Dubai" },
+];
+
+function StatItem({ num, suffix, label, animate }: { num: number; suffix: string; label: string; animate: boolean }) {
+  const count = useCountUp(num, 1800, animate);
+  return (
+    <div className="flex flex-col items-center text-center px-4">
+      <span className="text-2xl font-extrabold text-[#b5245a]">
+        {count}{suffix}
+      </span>
+      <span className="text-xs text-gray-500 mt-1 font-medium tracking-wide">{label}</span>
+    </div>
+  );
+}
+
 const features = [
   {
     num: "01",
@@ -51,6 +93,17 @@ const features = [
 ];
 
 export default function WhyChooseUs() {
+  const statsRef = useRef<HTMLDivElement>(null);
+  const [animate, setAnimate] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) setAnimate(true); },
+      { threshold: 0.3 }
+    );
+    if (statsRef.current) observer.observe(statsRef.current);
+    return () => observer.disconnect();
+  }, []);
   return (
     <section className="w-full pt-16 pb-24 px-6 relative overflow-hidden" style={{ backgroundColor: "#f8f5ed" }}>
 
@@ -123,20 +176,12 @@ export default function WhyChooseUs() {
       </div>
 
       {/* Bottom stats bar */}
-      <div className="max-w-7xl mx-auto mt-14 relative z-10">
+      <div className="max-w-7xl mx-auto mt-14 relative z-10" ref={statsRef}>
         <div className="bg-white rounded-2xl px-8 py-6 grid grid-cols-2 md:grid-cols-4 gap-6 divide-x divide-gray-100"
           style={{ boxShadow: "0 2px 20px rgba(0,0,0,0.06)" }}
         >
-          {[
-            { num: "10+", label: "Years Experience" },
-            { num: "500+", label: "Happy Clients" },
-            { num: "50+", label: "Projects Delivered" },
-            { num: "2", label: "Countries: India & Dubai" },
-          ].map((s) => (
-            <div key={s.label} className="flex flex-col items-center text-center px-4">
-              <span className="text-2xl font-extrabold text-[#b5245a]">{s.num}</span>
-              <span className="text-xs text-gray-500 mt-1 font-medium tracking-wide">{s.label}</span>
-            </div>
+          {stats.map((s) => (
+            <StatItem key={s.label} num={s.num} suffix={s.suffix} label={s.label} animate={animate} />
           ))}
         </div>
       </div>

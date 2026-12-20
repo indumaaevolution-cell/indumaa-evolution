@@ -6,9 +6,9 @@ import Image from "next/image";
 
 // ─── Slider images ─────────────────────────────────────────────────────────────
 const sliderImages = [
-  "/image copy 5.png",
-  "/image copy 6.png",
-  "/image copy 7.png",
+  "/image copy 99.png",
+  "/image copy 100.png",
+  "/image copy 101.png",
 ];
 
 // ─── Destinations ──────────────────────────────────────────────────────────────
@@ -214,8 +214,8 @@ export default function DamacPage() {
     <main className="bg-white min-h-screen">
 
       {/* ══ 1. HERO ══════════════════════════════════════════════════════════════ */}
-      <div className="relative w-full overflow-hidden h-48 sm:h-72 md:h-[400px]">
-        <Image src="/image copy 5.png" alt="DAMAC Islands – Dubai" fill className="object-cover object-center" priority />
+      <div className="relative w-full overflow-hidden h-72 sm:h-[450px] md:h-[600px]">
+        <Image src="/image copy 99.png" alt="DAMAC Islands – Dubai" fill className="object-cover object-center" priority />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/20" />
       </div>
 

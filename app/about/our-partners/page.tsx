@@ -34,7 +34,7 @@ export default function OurPartnersPage() {
       <section className="relative w-full h-[400px] sm:h-[580px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-black/55 z-10" />
         <Image
-          src="/image.png"
+          src="/image copy 78.png"
           alt="Our Partners"
           fill
           className="object-cover object-center"
@@ -96,18 +96,18 @@ export default function OurPartnersPage() {
       </div>
 
       {/* ── Trusted By Section ── */}
-      <section className="bg-[#1e2235] py-16 px-6">
+      <section className="bg-[#f8f5ed] py-16 px-6">
         <div className="max-w-6xl mx-auto">
 
           {/* Heading */}
           <div className="text-center mb-12">
             <h2
-              className="text-[#c8a96e] text-4xl md:text-5xl font-bold mb-3"
-              style={{ fontFamily: "var(--font-lexend)" }}
+              className="text-[#b5245a] text-4xl md:text-5xl font-bold mb-3"
+              style={{ fontFamily: "var(--font-playfair)" }}
             >
               Trusted by
             </h2>
-            <p className="text-gray-400 text-sm tracking-wide">
+            <p className="text-gray-500 text-sm tracking-wide">
               We work with amazing companies
             </p>
           </div>
@@ -134,7 +134,7 @@ export default function OurPartnersPage() {
       </section>
 
       {/* ── Bottom divider ── */}
-      <div className="bg-[#1a1a2e] py-4 flex justify-center">
+      <div className="bg-[#f8f5ed] py-4 flex justify-center">
         <span
           className="w-3 h-3 bg-[#b5245a] inline-block"
           style={{ clipPath: "polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)" }}

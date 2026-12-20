@@ -8,21 +8,21 @@ import Image from "next/image";
 const subProjects = [
   {
     name: "Shahrukhz By Danube",
-    image: "/image copy 23.png",
+    image: "/image copy 106.png",
     location: "Sheikh Zayed Road, Dubai",
     price: "AED 1.9 Million",
     propertyTypes: "EXECUTIVE, PREMIUM, PRESTIGE, Standard 3 BHK flats",
   },
   {
     name: "Aspirz By Danube",
-    image: "/image copy 24.png",
+    image: "/image copy 107.png",
     location: "Sports City, Dubai",
     price: "AED 850,000",
     propertyTypes: "STUDIO, 1 BEDROOM, 2 BEDROOM, 3 BEDROOM, Office",
   },
   {
     name: "Breez By Danube",
-    image: "/image copy 25.png",
+    image: "/image copy 108.png",
     location: "Dubai Maritime City, Dubai",
     price: "AED 1.4 Million",
     propertyTypes: "STUDIO, 1 BEDROOM, 2 BEDROOM, 3 BEDROOM, 4 BEDROOM, BREEZ VILLA",
@@ -31,14 +31,13 @@ const subProjects = [
 
 // ─── Gallery images ────────────────────────────────────────────────────────────
 const galleryImages = [
-  { src: "/image copy 4.png",  alt: "Dubai Studio 1" },
-  { src: "/image copy 5.png",  alt: "Dubai Studio 2" },
-  { src: "/image copy 6.png",  alt: "Dubai Studio 3" },
-  { src: "/image copy 7.png",  alt: "Dubai Studio 4" },
-  { src: "/image copy 8.png",  alt: "Dubai Studio 5" },
-  { src: "/image copy 9.png",  alt: "Dubai Studio 6" },
-  { src: "/image copy 10.png", alt: "Dubai Studio 7" },
-  { src: "/image copy 11.png", alt: "Dubai Studio 8" },
+  { src: "/image copy 80.png", alt: "Dubai Studio 1" },
+  { src: "/image copy 81.png", alt: "Dubai Studio 2" },
+  { src: "/image copy 82.png", alt: "Dubai Studio 3" },
+  { src: "/image copy 83.png", alt: "Dubai Studio 4" },
+  { src: "/image copy 84.png", alt: "Dubai Studio 5" },
+  { src: "/image copy 85.png", alt: "Dubai Studio 6" },
+  { src: "/image copy 86.png", alt: "Dubai Studio 7" },
 ];
 
 // ─── Contact Form ───────────────────────────────────────────────────────────────
@@ -129,9 +128,9 @@ export default function DanubePage() {
     <main className="bg-white min-h-screen">
 
       {/* ══ 1. HERO ══════════════════════════════════════════════════════════════ */}
-      <div className="relative w-full overflow-hidden h-64 sm:h-96 md:h-[580px]">
+      <div className="relative w-full overflow-hidden h-[500px] sm:h-[600px] md:h-[750px]">
         <Image
-          src="/image copy 23.png"
+          src="/image copy 72.png"
           alt="Danube – Dubai"
           fill
           className="object-cover object-center"

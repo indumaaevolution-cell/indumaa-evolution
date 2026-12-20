@@ -54,7 +54,7 @@ export default function MVFPage() {
   };
 
   return (
-    <main className="bg-[#f5f5f0] min-h-screen">
+    <main className="bg-[#f8f5ed] min-h-screen">
       {/* Breadcrumb */}
       <div className="bg-white border-b border-gray-200 py-3 px-4">
         <div className="max-w-7xl mx-auto flex items-center gap-2 text-sm text-gray-500">
@@ -197,7 +197,7 @@ export default function MVFPage() {
       <section className="px-4 pb-14">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Image Slider */}
-          <div className="relative rounded-xl overflow-hidden bg-black" style={{ minHeight: 340 }}>
+          <div className="relative rounded-xl overflow-hidden bg-black" style={{ minHeight: 520 }}>
             <Image
               src={sliderImages[currentSlide]}
               alt={`MVF Site Image ${currentSlide + 1}`}

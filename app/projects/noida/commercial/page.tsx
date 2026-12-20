@@ -9,7 +9,7 @@ const commercialProjects = [
   {
     name: "ONE FNG Group 108",
     slug: "one-fng-group-108",
-    image: "/image copy 4.png",
+    image: "/image copy 114.png",
     location: "Plot No.1, Sector 142, Noida, Uttar Pradesh 201305",
     price: "On Request",
     type: "Commercial",
@@ -17,7 +17,7 @@ const commercialProjects = [
   {
     name: "Eon Fairfox",
     slug: "eon-fairfox",
-    image: "/image copy 5.png",
+    image: "/image copy 115.png",
     location: "EON, Plot No-01A, Sector 140A, Noida, Uttar Pradesh 201304",
     price: "On Request",
     type: "Commercial",
@@ -25,7 +25,7 @@ const commercialProjects = [
   {
     name: "M3M Jacob & Co Residences",
     slug: "m3m-jacob-co-residences",
-    image: "/image copy 6.png",
+    image: "/image copy 116.png",
     location: "Sector 97, Noida, Uttar Pradesh 201304",
     price: "On Request",
     type: "Commercial",
@@ -72,10 +72,10 @@ function HomeIcon() {
 
 export default function NoidaCommercialPage() {
   return (
-    <main className="bg-white min-h-screen">
+    <main className="bg-[#f8f5ed] min-h-screen">
 
       {/* ── Hero ── */}
-      <div className="relative w-full overflow-hidden" style={{ height: "60vw", maxHeight: 520 }}>
+      <div className="relative w-full overflow-hidden" style={{ height: "60vw", maxHeight: 750 }}>
         <Image
           src="/image copy 42.png"
           alt="Noida Commercial Projects"

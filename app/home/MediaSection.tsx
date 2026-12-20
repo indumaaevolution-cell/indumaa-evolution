@@ -8,36 +8,36 @@ const mediaItems = [
     id: 1,
     src: "/aw2.jpeg",
     alt: "Property Bhaskar - प्रॉपर्टी भास्कर news article",
-    label: "Property Bhaskar",
-    tag: "Press",
+    label: "Danube Properties",
+    tag: "Event",
   },
   {
     id: 2,
     src: "/aw3.jpeg",
     alt: "Dainik Bhaskar - Manish Singh real estate article",
-    label: "Dainik Bhaskar, Noida",
+    label: "Indumaa Evolution",
     tag: "Press",
   },
   {
     id: 3,
     src: "/aw4.jpeg",
     alt: "Jewar airport industrial infra - Manish Singh",
-    label: "Jewar Airport Coverage",
+    label: "Property Bhaskar",
     tag: "Media",
   },
   {
     id: 4,
     src: "/aw5.jpeg",
     alt: "Certificate of Recognition - Startup India",
-    label: "Startup India Recognition",
-    tag: "Certificate",
+    label: "Dainik Bhaskar",
+    tag: "News",
   },
   {
     id: 5,
     src: "/aw6.jpeg",
     alt: "GST Registration Certificate",
-    label: "GST Registration",
-    tag: "Certificate",
+    label: "Jewar Airport Coverage",
+    tag: "press",
   },
   {
     id: 6,
@@ -58,12 +58,12 @@ export default function MediaSection() {
   const [lightbox, setLightbox] = useState<string | null>(null);
 
   return (
-    <section className="w-full bg-[#1a1a2e] pb-16 px-6">
+    <section className="w-full bg-[#f8f5ed] pb-16 px-6">
       <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {mediaItems.map((item) => (
           <div
             key={item.id}
-            className="group relative rounded-xl overflow-hidden shadow-lg cursor-pointer bg-white/5"
+            className="group relative rounded-xl overflow-hidden shadow-lg cursor-pointer bg-white"
             onClick={() => setLightbox(item.src)}
           >
             {/* Fixed aspect ratio — equal boxes, no cropping */}
@@ -72,7 +72,7 @@ export default function MediaSection() {
                 src={item.src}
                 alt={item.alt}
                 fill
-                style={{ objectFit: "contain", padding: "10px" }}
+                style={{ objectFit: "cover" }}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 className="group-hover:scale-105 transition-transform duration-500"
               />
@@ -95,23 +95,30 @@ export default function MediaSection() {
       {/* Lightbox */}
       {lightbox && (
         <div
-          className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-6"
+          className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
           onClick={() => setLightbox(null)}
         >
           <div
-            className="relative max-w-3xl w-full max-h-[90vh]"
+            className="relative flex items-center justify-center w-full h-full"
             onClick={(e) => e.stopPropagation()}
           >
-            <Image
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
               src={lightbox}
               alt="Media"
-              width={900}
-              height={700}
-              className="w-full h-auto object-contain rounded-xl shadow-2xl"
+              style={{
+                maxWidth: "90vw",
+                maxHeight: "90vh",
+                width: "auto",
+                height: "auto",
+                objectFit: "contain",
+                borderRadius: "12px",
+                boxShadow: "0 25px 60px rgba(0,0,0,0.8)",
+              }}
             />
             <button
               onClick={() => setLightbox(null)}
-              className="absolute -top-4 -right-4 w-9 h-9 bg-[#b5245a] rounded-full text-white flex items-center justify-center hover:bg-white hover:text-[#b5245a] transition-colors text-lg font-bold"
+              className="absolute top-4 right-4 w-9 h-9 bg-[#b5245a] rounded-full text-white flex items-center justify-center hover:bg-white hover:text-[#b5245a] transition-colors text-lg font-bold"
             >
               ×
             </button>

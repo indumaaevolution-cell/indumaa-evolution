@@ -27,13 +27,15 @@ const leaders = [
 
 export default function LeadershipSection() {
   return (
-    <section className="w-full bg-[#f8f8fb] py-20 px-6 relative overflow-hidden">
+    <section className="w-full bg-[#f8f5ed] py-20 px-6 relative overflow-hidden">
 
       {/* Section header */}
       <div className="max-w-7xl mx-auto text-center mb-10 sm:mb-14">
         <div className="w-8 h-0.5 bg-[#b5245a] mx-auto mb-3" />
         <p className="text-[#b5245a] text-sm italic mb-2">Our Leadership</p>
-        <h2 className="text-xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 leading-tight">
+        <h2 className="text-xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 leading-tight"
+          style={{ fontFamily: "var(--font-playfair)" }}
+        >
           The People Behind Indumaa Evolution
         </h2>
       </div>
@@ -81,7 +83,13 @@ export default function LeadershipSection() {
                       {leader.dropCapRest}{" "}
                     </strong>
                   )}
-                  {leader.body}
+                  {leader.name === "Mr. Manish Singh" ? (
+                    <>
+                      Manish Singh is the Founder, Managing Director and CEO of Indumaa Evolution Pvt. Ltd. With hands-on experience in real estate construction, sales and consultancy, he leads the company&apos;s business strategy, project selection and expansion across <strong className="font-bold text-gray-900">India and Dubai</strong>. Mr. Singh believes that good real estate advice starts with understanding what the client wants to achieve. Whether a client is buying a residential plot, evaluating a premium property or planning a long-term investment, he looks at the fundamentals that shape its value: location, connectivity, infrastructure development and market demand. Under his leadership, Indumaa Evolution has expanded its advisory work from <strong className="font-bold text-gray-900">Delhi NCR</strong> to emerging markets such as <strong className="font-bold text-gray-900">Dholera, Gujarat</strong>, and <strong className="font-bold text-gray-900">international opportunities in Dubai</strong>. He sets a clear standard for his team: communicate openly, explain each property in its market context and stay accessible to clients throughout the buying process.
+                    </>
+                  ) : (
+                    leader.body
+                  )}
                 </span>
               </div>
 
