@@ -9,7 +9,7 @@ const testimonials = [
     name: "BL Singh",
     rating: 5,
     text: "Working with INDUMAA EVOLUTION was a game-changer for our factory automation setup. Their team understood our needs and delivered a fully integrated solution with zero downtime.",
-    avatar: "https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=200&q=80",
+    avatar: "/image copy 130.png",
     num: "05",
   },
   {
@@ -17,7 +17,7 @@ const testimonials = [
     name: "Praveen Singh",
     rating: 4,
     text: "INDUMAA's team provided top-tier support for our solar energy project. Their engineers are knowledgeable and committed, and the results exceeded our expectations.",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80",
+    avatar: "/image copy 131.png",
     num: "01",
   },
   {
@@ -25,7 +25,7 @@ const testimonials = [
     name: "Deepa Sekhawat",
     rating: 5,
     text: "We've worked with many vendors, but INDUMAA stands out for their responsiveness and product quality. Their customized automation unit helped increase our production by 25%.",
-    avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&q=80",
+    avatar: "/image copy 132.png",
     num: "02",
   },
   {
@@ -33,7 +33,7 @@ const testimonials = [
     name: "Amit Sharma",
     rating: 5,
     text: "The property advisory services provided by Indumaa Evolution were exceptional. They helped us find our dream home in Dubai within our budget. Highly recommended!",
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&q=80",
+    avatar: "/image copy 134.png",
     num: "03",
   },
   {
@@ -41,7 +41,7 @@ const testimonials = [
     name: "Riya Kapoor",
     rating: 5,
     text: "Indumaa Evolution made our investment in Noida Extension absolutely seamless. Professional, transparent, and always available to answer questions.",
-    avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&q=80",
+    avatar: "/image copy 133.png",
     num: "04",
   },
 ];

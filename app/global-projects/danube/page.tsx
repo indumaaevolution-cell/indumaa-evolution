@@ -244,8 +244,7 @@ export default function DanubePage() {
               <button
                 key={img.src}
                 onClick={() => setLightbox(img.src)}
-                className="relative overflow-hidden rounded-2xl group cursor-pointer"
-                style={{ height: 180 }}
+                className="relative overflow-hidden rounded-2xl group cursor-pointer h-36 sm:h-44"
                 aria-label={img.alt}
               >
                 <Image

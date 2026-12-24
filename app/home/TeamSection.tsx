@@ -54,7 +54,7 @@ export default function TeamSection() {
 
         {/* Left panel — dark with text */}
         <div
-          className="bg-[#1a1a2e] flex flex-col justify-center px-8 py-10 relative shrink-0 lg:w-64"
+          className="bg-[#1a1a2e] flex flex-col justify-center px-8 py-10 relative shrink-0 lg:w-64 w-full"
         >
           <div
             className="absolute inset-0 opacity-10 pointer-events-none"

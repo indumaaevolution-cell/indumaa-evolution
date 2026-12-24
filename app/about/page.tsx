@@ -143,7 +143,7 @@ export default function AboutPage() {
           {/* Drop-cap paragraph */}
           <div className="text-gray-700 text-sm md:text-base leading-relaxed mb-5">
             <span
-              className="float-left text-[#b5245a] font-black text-6xl leading-none mr-3 mt-1"
+              className="float-left text-[#b5245a] font-black text-5xl sm:text-6xl leading-none mr-3 mt-1"
               style={{ fontFamily: "Georgia, serif" }}
             >
               M
@@ -167,7 +167,7 @@ export default function AboutPage() {
       </section>
 
       {/* ── Founder Section ── */}
-      <section className="bg-[#f8f5ed] py-16 px-6 relative overflow-hidden">
+      <section className="bg-[#f8f5ed] py-16 px-4 sm:px-6 relative overflow-hidden">
         {/* faint India map watermark left */}
         <div className="absolute left-0 top-0 w-1/2 h-full opacity-5 pointer-events-none select-none flex items-center justify-start pl-10">
           <svg viewBox="0 0 400 500" width="400" height="500" fill="#b5245a">
@@ -200,7 +200,7 @@ export default function AboutPage() {
 
             <div className="text-gray-700 text-sm md:text-base leading-relaxed mb-5">
               <span
-                className="float-left text-[#b5245a] font-black text-6xl leading-none mr-3 mt-1"
+                className="float-left text-[#b5245a] font-black text-5xl sm:text-6xl leading-none mr-3 mt-1"
                 style={{ fontFamily: "Georgia, serif" }}
               >
                 M
@@ -231,7 +231,7 @@ export default function AboutPage() {
       </section>
 
       {/* ── Why Only Indumaa Evolution ── */}
-      <section className="bg-gray-50 py-20 px-6">
+      <section className="bg-gray-50 py-16 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
             <div className="inline-flex items-center gap-3 mb-3">

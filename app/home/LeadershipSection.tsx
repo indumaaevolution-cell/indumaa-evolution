@@ -65,7 +65,7 @@ export default function LeadershipSection() {
               <div className="text-gray-500 text-sm leading-7 flex-1 relative">
                 {/* Large decorative background letter */}
                 <span
-                  className="absolute -top-4 -left-2 text-[8rem] font-extrabold text-gray-100 leading-none select-none pointer-events-none"
+                  className="absolute -top-4 -left-2 text-[5rem] sm:text-[8rem] font-extrabold text-gray-100 leading-none select-none pointer-events-none"
                   aria-hidden="true"
                 >
                   {leader.dropCapLetter}

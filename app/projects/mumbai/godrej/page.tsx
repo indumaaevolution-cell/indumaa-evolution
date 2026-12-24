@@ -199,7 +199,7 @@ export default function GodrejMumbaiPage() {
     <main className="bg-[#f8f5ed] min-h-screen">
 
       {/* ── Hero ── */}
-      <div className="relative w-full overflow-hidden" style={{ height: "60vw", maxHeight: 750 }}>
+      <div className="relative w-full overflow-hidden h-[280px] sm:h-[500px] md:h-[750px]">
         <Image
           src="/image copy 60.png"
           alt="Godrej Properties Mumbai"
@@ -212,7 +212,7 @@ export default function GodrejMumbaiPage() {
           <span className="bg-[#b5245a] text-white text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full">
             Mumbai
           </span>
-          <h1 className="text-white text-3xl md:text-5xl font-bold mt-3 drop-shadow-lg" style={{ fontFamily: "var(--font-playfair)" }}>
+          <h1 className="text-white text-2xl sm:text-3xl md:text-5xl font-bold mt-3 drop-shadow-lg" style={{ fontFamily: "var(--font-playfair)" }}>
             Godrej Properties
           </h1>
         </div>
@@ -292,7 +292,7 @@ export default function GodrejMumbaiPage() {
 
       {/* ── Description + Amenities ── */}
       <section className="px-4 pb-10 bg-white">
-        <div className="max-w-5xl mx-auto border border-gray-200 rounded-2xl p-10 shadow-sm">
+        <div className="max-w-5xl mx-auto border border-gray-200 rounded-2xl p-6 sm:p-10 shadow-sm">
 
           {/* Title */}
           <h2 className="text-3xl font-bold text-gray-800 mb-2" style={{ fontFamily: "var(--font-playfair)" }}>
@@ -332,7 +332,7 @@ export default function GodrejMumbaiPage() {
 
       {/* ── Map ── */}
       <section className="px-4 pb-14 bg-white">
-        <div className="max-w-5xl mx-auto border border-gray-200 rounded-2xl p-10 shadow-sm">
+        <div className="max-w-5xl mx-auto border border-gray-200 rounded-2xl p-6 sm:p-10 shadow-sm">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-2xl font-bold text-gray-800" style={{ fontFamily: "var(--font-playfair)" }}>Our Location</h2>
             <div className="w-16 h-0.5 bg-[#b5245a]" />

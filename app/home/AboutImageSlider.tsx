@@ -6,8 +6,8 @@ import Image from "next/image";
 const images = [
   { src: "/ab1.jpeg", alt: "Indumaa Evolution office" },
   { src: "/aw2.jpeg", alt: "Indumaa Evolution workspace" },
-  { src: "/ab4.jpeg", alt: "Indumaa Evolution property" },
-  { src: "/ab5.jpeg", alt: "Indumaa Evolution project" },
+  { src: "/ab1.jpeg", alt: "Indumaa Evolution property" },
+  { src: "/aw2.jpeg", alt: "Indumaa Evolution project" },
 ];
 
 export default function AboutImageSlider() {

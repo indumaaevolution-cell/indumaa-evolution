@@ -177,7 +177,7 @@ export default function WhyChooseUs() {
 
       {/* Bottom stats bar */}
       <div className="max-w-7xl mx-auto mt-14 relative z-10" ref={statsRef}>
-        <div className="bg-white rounded-2xl px-8 py-6 grid grid-cols-2 md:grid-cols-4 gap-6 divide-x divide-gray-100"
+        <div className="bg-white rounded-2xl px-8 py-6 grid grid-cols-2 md:grid-cols-4 gap-6"
           style={{ boxShadow: "0 2px 20px rgba(0,0,0,0.06)" }}
         >
           {stats.map((s) => (

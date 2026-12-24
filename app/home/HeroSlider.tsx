@@ -28,9 +28,9 @@ export default function HeroSlider() {
   const next = () => setCurrent((s) => (s + 1) % TOTAL);
 
   return (
-    <section className="w-full bg-white">
+    <section className="w-full" style={{ height: "calc(100vh - 60px)", overflow: "hidden", position: "relative" }}>
       {/* Slider wrapper */}
-      <div className="relative w-full overflow-hidden" style={{ height: "620px" }}>
+      <div className="relative w-full h-full overflow-hidden">
 
         {/* Slides */}
         {slides.map((slide, i) => (
@@ -88,39 +88,21 @@ export default function HeroSlider() {
         </button>
 
         {/* Bottom dot indicator */}
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 z-30">
-          <div
-            className="bg-white px-6 pt-3 pb-2 flex items-center justify-center gap-2"
-            style={{ borderRadius: "50% 50% 0 0 / 30px 30px 0 0", minWidth: "80px" }}
-          >
-            {slides.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setCurrent(i)}
-                aria-label={`Go to slide ${i + 1}`}
-                className={`rounded-full transition-all duration-300 ${
-                  i === current ? "w-4 h-3 bg-[#b5245a]" : "w-2.5 h-2.5 bg-gray-300 hover:bg-gray-400"
-                }`}
-              />
-            ))}
-          </div>
+        <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-30 flex items-center justify-center gap-2">
+          {slides.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setCurrent(i)}
+              aria-label={`Go to slide ${i + 1}`}
+              className={`rounded-full transition-all duration-300 ${
+                i === current ? "w-4 h-3 bg-[#b5245a]" : "w-2.5 h-2.5 bg-white/70 hover:bg-white"
+              }`}
+            />
+          ))}
         </div>
       </div>
 
-      {/* Breadcrumb bar */}
-      <div className="w-full bg-white border-t border-gray-100 py-3 px-6">
-        <nav className="flex items-center justify-center gap-2 text-sm font-semibold text-gray-600 tracking-wider uppercase">
-          <Link href="/" className="hover:text-[#b5245a] transition-colors">
-            HOME
-          </Link>
-          <span className="text-[#b5245a]">
-            <svg width="10" height="10" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" viewBox="0 0 24 24">
-              <path d="M9 18l6-6-6-6" />
-            </svg>
-          </span>
-          <span className="text-gray-500">HOME SLIDER</span>
-        </nav>
-      </div>
+
     </section>
   );
 }
