@@ -61,12 +61,11 @@ const navItems: NavItem[] = [
       {
         label: "OWN PROJECTS", href: "#",
         subChildren: [
-          { label: "Dholera", href: "/projects/own/dholera" },
+          { label: "Dholera", href: "https://www.dholeragreenz.com/" },
           { label: "MVF", href: "/projects/own/mvf" },
           { label: "ARCADIA VISTA", href: "/projects/own/arcadia-vista" },
         ],
       },
-      { label: "DHOLERA", href: "/projects/own/dholera" },
       { label: "DUBAI", href: "/projects/dubai" },
       {
         label: "NOIDA", href: "#",
@@ -244,6 +243,19 @@ function MobileNavItem({
                 {subOpen && (
                   <div className="bg-white">
                     {child.subChildren!.map((sub) => (
+                      sub.href.startsWith("http") ? (
+                        <a
+                          key={sub.label}
+                          href={sub.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={closeMenu}
+                          className="flex items-center gap-2 pl-14 pr-5 py-1.5 text-[11px] text-gray-500 hover:text-[#b5245a] hover:bg-pink-50 transition-colors border-t border-gray-100 uppercase tracking-wide"
+                        >
+                          <ChevronRight />
+                          {sub.label}
+                        </a>
+                      ) : (
                       <Link
                         key={sub.label}
                         href={sub.href}
@@ -253,6 +265,7 @@ function MobileNavItem({
                         <ChevronRight />
                         {sub.label}
                       </Link>
+                      )
                     ))}
                   </div>
                 )}
@@ -271,6 +284,7 @@ export default function Header() {
   const [openSubMenu, setOpenSubMenu] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const closeTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const subCloseTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const closeMenu = () => setMobileMenuOpen(false);
 
@@ -283,18 +297,19 @@ export default function Header() {
     closeTimeout.current = setTimeout(() => {
       setOpenDropdown(null);
       setOpenSubMenu(null);
-    }, 150);
+    }, 300);
   };
 
   const handleSubMenuEnter = (label: string) => {
     if (closeTimeout.current) clearTimeout(closeTimeout.current);
+    if (subCloseTimeout.current) clearTimeout(subCloseTimeout.current);
     setOpenSubMenu(label);
   };
 
   const handleSubMenuLeave = () => {
-    closeTimeout.current = setTimeout(() => {
+    subCloseTimeout.current = setTimeout(() => {
       setOpenSubMenu(null);
-    }, 150);
+    }, 300);
   };
 
   return (
@@ -401,7 +416,10 @@ export default function Header() {
                 {item.hasDropdown && openDropdown === item.label && (
                   <div
                     className="absolute top-full left-0 mt-1 w-56 bg-white shadow-xl border border-gray-100 z-50 rounded-lg py-1"
-                    onMouseEnter={() => { if (closeTimeout.current) clearTimeout(closeTimeout.current); }}
+                    onMouseEnter={() => {
+                      if (closeTimeout.current) clearTimeout(closeTimeout.current);
+                      if (subCloseTimeout.current) clearTimeout(subCloseTimeout.current);
+                    }}
                     onMouseLeave={handleMouseLeave}
                   >
                     {item.children?.map((child) => (
@@ -430,11 +448,27 @@ export default function Header() {
                         {/* Level-2 Sub-dropdown */}
                         {child.subChildren && child.subChildren.length > 0 && openSubMenu === child.label && (
                           <div
-                            className="absolute left-full top-0 w-52 bg-white shadow-xl border border-gray-100 z-50 rounded-lg py-1 ml-1"
-                            onMouseEnter={() => { if (closeTimeout.current) clearTimeout(closeTimeout.current); }}
+                            className="absolute left-full top-0 w-52 bg-white shadow-xl border border-gray-100 z-50 rounded-lg py-1 -ml-0 pl-2"
+                            onMouseEnter={() => {
+                              if (closeTimeout.current) clearTimeout(closeTimeout.current);
+                              if (subCloseTimeout.current) clearTimeout(subCloseTimeout.current);
+                            }}
                             onMouseLeave={handleSubMenuLeave}
                           >
+                            {/* invisible bridge to prevent gap */}
+                            <div className="absolute right-full top-0 h-full w-3" />
                             {child.subChildren.map((sub) => (
+                              sub.href.startsWith("http") ? (
+                                <a
+                                  key={sub.label}
+                                  href={sub.href}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="block px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-gray-700 hover:bg-[#b5245a] hover:text-white transition-colors border-b border-gray-50 last:border-0"
+                                >
+                                  {sub.label}
+                                </a>
+                              ) : (
                               <Link
                                 key={sub.label}
                                 href={sub.href}
@@ -442,6 +476,7 @@ export default function Header() {
                               >
                                 {sub.label}
                               </Link>
+                              )
                             ))}
                           </div>
                         )}
