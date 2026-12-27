@@ -139,7 +139,6 @@ export default function ContactPage() {
               <h2 className="text-2xl font-semibold text-gray-800">Get In Touch</h2>
               <div className="w-12 h-0.5 bg-[#b5245a]" />
             </div>
-
             {sent ? (
               <div className="flex flex-col items-center justify-center h-48 gap-4">
                 <div className="w-14 h-14 rounded-full bg-green-100 flex items-center justify-center">

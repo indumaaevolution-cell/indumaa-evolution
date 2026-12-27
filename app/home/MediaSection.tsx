@@ -6,46 +6,59 @@ import Image from "next/image";
 const mediaItems = [
   {
     id: 1,
-    src: "/aw2.jpeg",
+    src: "/indumaa.jpeg",
     alt: "Property Bhaskar - प्रॉपर्टी भास्कर news article",
-    label: "Danube Properties",
-    tag: "Event",
+    label: "Partner Award",
+    tag: "Certificate ",
+    ratio: "130%",
   },
   {
     id: 2,
     src: "/aw3.jpeg",
     alt: "Dainik Bhaskar - Manish Singh real estate article",
-    label: "Indumaa Evolution",
-    tag: "Press",
+    label: "Danube Properties",
+    tag: "Certificate",
+    ratio: "130%",
   },
   {
     id: 3,
+    src: "/indumaa1.jpeg",
+    alt: "Jewar airport industrial infra - Manish Singh",
+    label: "MSME",
+    tag: "Certificate",
+    ratio: "130%",
+  },
+  {
+    id: 4,
     src: "/aw4.jpeg",
     alt: "Jewar airport industrial infra - Manish Singh",
     label: "Property Bhaskar",
     tag: "Media",
+    ratio: "100%",
   },
   {
-    id: 4,
+    id: 5,
     src: "/aw5.jpeg",
     alt: "Certificate of Recognition - Startup India",
     label: "Dainik Bhaskar",
     tag: "News",
+    ratio: "100%",
   },
   {
-    id: 5,
+    id: 6,
     src: "/aw6.jpeg",
     alt: "GST Registration Certificate",
     label: "Jewar Airport Coverage",
     tag: "press",
+    ratio: "100%",
   },
-  {
-    id: 6,
-    src: "/ab5.jpeg",
-    alt: "Additional media coverage",
-    label: "Media Coverage",
-    tag: "Media",
-  },
+  // {
+  //   id: 6,
+  //   src: "/ab5.jpeg",
+  //   alt: "Additional media coverage",
+  //   label: "Media Coverage",
+  //   tag: "Media",
+  // },
 ];
 
 const tagColors: Record<string, string> = {
@@ -66,13 +79,13 @@ export default function MediaSection() {
             className="group relative rounded-xl overflow-hidden shadow-lg cursor-pointer bg-white"
             onClick={() => setLightbox(item.src)}
           >
-            {/* Fixed aspect ratio — equal boxes, no cropping */}
-            <div className="relative w-full" style={{ paddingBottom: "75%" }}>
+            {/* Fixed height — full image visible, no cropping */}
+            <div className="relative w-full" style={{ height: "320px" }}>
               <Image
                 src={item.src}
                 alt={item.alt}
                 fill
-                style={{ objectFit: "cover" }}
+                style={{ objectFit: "contain", backgroundColor: "#fff" }}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 className="group-hover:scale-105 transition-transform duration-500"
               />

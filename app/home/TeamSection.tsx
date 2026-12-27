@@ -4,21 +4,31 @@ import { useState } from "react";
 import Image from "next/image";
 
 const team = [
-  {
-    name: "Manoj Chaudhhary",
-    role: "Director-Sales",
-    img: "/image copy 89.png",
-  },
+  // {
+  //   name: "Manoj Chaudhhary",
+  //   role: "Director-Sales",
+  //   img: "/b.png",
+  // },
   {
     name: "Ashish Rathee",
     role: "Team Leader",
     img: "/image copy 87.png",
   },
   {
+    name: "Brajesh",
+    role: "Sales Executive",
+    img: "/brijesh.jpeg",
+  },
+  {
     name: "Shivansh Sharma",
-    role: "Sales Manager",
+    role: "Sales Executive",
     img: "/image copy 88.png",
   },
+  // {
+  //   name: "Shivansh Sharma",
+  //   role: "Sales Manager",
+  //   img: "/image copy 88.png",
+  // },
   {
     name: "Shreya Chaurasia",
     role: "Client Relations",
@@ -26,7 +36,7 @@ const team = [
   },
   {
     name: "Babita Rajput",
-    role: "Sales Manager",
+    role: "Sales Executive",
     img: "/image copy 91.png",
   },
 ];

@@ -32,13 +32,14 @@ type NavChild = {
 type NavItem = {
   label: string;
   href: string;
+  external?: boolean;
   hasDropdown?: boolean;
   children?: NavChild[];
 };
 
 const navItems: NavItem[] = [
   { label: "HOME", href: "/" },
-  { label: "DHOLERA", href: "/testimonials" },
+  { label: "DHOLERA", href: "https://www.dholeragreenz.com/", external: true },
   {
     label: "DUBAI",
     href: "/global-projects",
@@ -171,6 +172,19 @@ function MobileNavItem({
   const [openSub, setOpenSub] = useState<string | null>(null);
 
   if (!item.hasDropdown) {
+    if (item.external) {
+      return (
+        <a
+          href={item.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={closeMenu}
+          className="flex items-center px-5 py-2.5 text-xs font-bold text-gray-800 border-b border-gray-100 hover:bg-pink-50 hover:text-[#b5245a] transition-colors uppercase tracking-wide"
+        >
+          {item.label}
+        </a>
+      );
+    }
     return (
       <Link
         href={item.href}
@@ -362,6 +376,17 @@ export default function Header() {
                     </svg>
                   </button>
                 ) : (
+                  item.external ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-1 text-[14px] font-extrabold text-gray-800 hover:text-[#b5245a] hover:bg-[#b5245a]/8 transition-all duration-200 px-3 py-2 rounded-md relative group tracking-wider"
+                    >
+                      {item.label}
+                      <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-[#b5245a] scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left rounded-full" />
+                    </a>
+                  ) : (
                   <Link
                     href={item.href}
                     className="flex items-center gap-1 text-[14px] font-extrabold text-gray-800 hover:text-[#b5245a] hover:bg-[#b5245a]/8 transition-all duration-200 px-3 py-2 rounded-md relative group tracking-wider"
@@ -369,6 +394,7 @@ export default function Header() {
                     {item.label}
                     <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-[#b5245a] scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left rounded-full" />
                   </Link>
+                  )
                 )}
 
                 {/* Level-1 Dropdown */}
