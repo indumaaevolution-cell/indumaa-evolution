@@ -180,15 +180,14 @@ export default function AboutPage() {
           <div className="relative">
             <div className="rounded-2xl overflow-hidden shadow-2xl">
               <Image
-                src="/image.png"
+                src="/ceo1.png"
                 alt="Mr. Manish Singh - CEO & Founder"
                 width={600}
                 height={700}
                 className="w-full h-auto object-cover"
               />
             </div>
-            {/* decorative corner accent */}
-            <div className="absolute -bottom-4 -right-4 w-24 h-24 border-4 border-[#b5245a]/30 rounded-2xl pointer-events-none" />
+            {/* removed decorative corner accent */}
           </div>
 
           {/* Founder Text */}

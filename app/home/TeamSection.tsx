@@ -4,26 +4,41 @@ import { useState } from "react";
 import Image from "next/image";
 
 const team = [
-  // {
-  //   name: "Manoj Chaudhhary",
-  //   role: "Director-Sales",
-  //   img: "/b.png",
-  // },
   {
-    name: "Ashish Rathee",
-    role: "Team Leader",
-    img: "/image copy 87.png",
+    name: "Yuvraj Singh",
+    role: "Head Director Sales",
+    img: "/IMG_9999.PNG",
   },
   {
-    name: "Brajesh",
-    role: "Sales Executive",
-    img: "/brijesh.jpeg",
+    name: "Anshika Pandey",
+    role: "HR Head",
+    img: "/anshika.jpeg",
+  },
+  {
+    name: "Ashish Rathi",
+    role: "General Manager",
+    img: "/image copy 87.png",
+  },
+  // {
+  //   name: "Brajesh",
+  //   role: "",
+  //   img: "/brijesh.jpeg",
+  // },
+  {
+    name: "Angad Tuli",
+    role: "Sales Manager",
+    img: "/angad.png",
   },
   {
     name: "Shivansh Sharma",
-    role: "Sales Executive",
+    role: "Sales Manager",
     img: "/image copy 88.png",
   },
+  // {
+  //   name: "Rajat Srivastava",
+  //   role: "Sales Manager",
+  //   img: "/Rajatt.png",
+  // },
   // {
   //   name: "Shivansh Sharma",
   //   role: "Sales Manager",
@@ -31,13 +46,18 @@ const team = [
   // },
   {
     name: "Shreya Chaurasia",
-    role: "Client Relations",
-    img: "/image copy 90.png",
+    role: "Client Relation Manager",
+    img: "/shareya.png",
   },
   {
     name: "Babita Rajput",
-    role: "Sales Executive",
+    role: "Portfolio Manager",
     img: "/image copy 91.png",
+  },
+   {
+    name: "Brajesh",
+    role: "VP–Sales",
+    img: "/brijesh.jpeg",
   },
 ];
 
