@@ -30,7 +30,7 @@ export default function ScheduleMeetingPage() {
       <section className="relative w-full h-[400px] sm:h-[580px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-black/55 z-10" />
         <Image
-          src="/image.png"
+          src="/image copy 135.png"
           alt="Schedule Meeting"
           fill
           className="object-cover object-center"
@@ -73,7 +73,7 @@ export default function ScheduleMeetingPage() {
           {/* Left — Founder image */}
           <div className="relative rounded-2xl overflow-hidden shadow-xl" style={{ minHeight: 520 }}>
             <Image
-              src="/image.png"
+              src="/ceo3 copy.png"
               alt="Schedule a Meeting"
               fill
               className="object-cover object-top"

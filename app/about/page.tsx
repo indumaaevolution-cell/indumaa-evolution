@@ -1,7 +1,30 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+
+// ─── Intersection Observer Hook ───
+function useOnScreen(ref: React.RefObject<Element | null>) {
+  const [isIntersecting, setIntersecting] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIntersecting(true);
+        }
+      },
+      { threshold: 0.1 }
+    );
+    if (ref.current) {
+      observer.observe(ref.current);
+    }
+    return () => observer.disconnect();
+  }, [ref]);
+
+  return isIntersecting;
+}
 
 const whyCards = [
   {
@@ -46,6 +69,9 @@ const whyCards = [
 ];
 
 export default function AboutPage() {
+  const founderSectionRef = useRef<HTMLDivElement>(null);
+  const isFounderVisible = useOnScreen(founderSectionRef);
+
   return (
     <main className="w-full font-sans">
 
@@ -148,7 +174,7 @@ export default function AboutPage() {
             >
               M
             </span>
-            anish Singh, CEO &amp; Founder, often remarked that the brand trust in the Indian Real Estate Market, with an experience spanning across more than a decade, led its foundation to make real estate experience easier and accessible. The Indumaa Evolution Services Limited (RERA Reg.) brings together a group of energised real estate consultants offering a diverse catalogue.
+            r. Manish Singh, CEO &amp; Founder, often remarked that the brand trust in the Indian Real Estate Market, with an experience spanning across more than a decade, led its foundation to make real estate experience easier and accessible. The Indumaa Evolution Services Limited (RERA Reg.) brings together a group of energised real estate consultants offering a diverse catalogue.
           </div>
 
           <p className="text-gray-700 text-sm md:text-base leading-relaxed mb-5 clear-both">
@@ -156,7 +182,7 @@ export default function AboutPage() {
           </p>
 
           <p className="text-gray-700 text-sm md:text-base leading-relaxed">
-            Comprising over 300 highly trained real estate consultant, We deal with leading real estate giants like Lodha, Tata, Godrej, DLF, Elan, M3M, Paras Buildtech, Experion, and many more and manage a portfolio of all kinds of commercial and residential properties that include apartments, flats, villas, plots, duplexes, penthouses, farmhouses, commercial shops, offices, showrooms, plazas, malls, and more with a present client base of 10,000+ happy investors and over 25000+ satisfying deals till date making indumaa evolution Best Real Estate Consultant In Delhi/NCR.
+            Comprising over 300 highly trained real estate consultant, We deal with leading real estate giants like Lodha, Tata, Godrej, DLF, Elan, M3M, Paras Buildtech, Experion, and many more and manage a portfolio of all kinds of commercial and residential properties that include apartments, flats, villas, plots, duplexes, penthouses, farmhouses, commercial shops, offices, showrooms, plazas, malls, and more with a present client base of 15,000+ happy investors and over 25000+ satisfying deals till date making indumaa evolution Best Real Estate Consultant In Delhi/NCR.
           </p>
         </div>
 
@@ -167,7 +193,10 @@ export default function AboutPage() {
       </section>
 
       {/* ── Founder Section ── */}
-      <section className="bg-[#f8f5ed] py-16 px-4 sm:px-6 relative overflow-hidden">
+      <section 
+        ref={founderSectionRef}
+        className="bg-[#f8f5ed] py-16 px-4 sm:px-6 relative overflow-hidden"
+      >
         {/* faint India map watermark left */}
         <div className="absolute left-0 top-0 w-1/2 h-full opacity-5 pointer-events-none select-none flex items-center justify-start pl-10">
           <svg viewBox="0 0 400 500" width="400" height="500" fill="#b5245a">
@@ -175,23 +204,35 @@ export default function AboutPage() {
           </svg>
         </div>
 
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
-          {/* Founder Image */}
-          <div className="relative">
-            <div className="rounded-2xl overflow-hidden shadow-2xl">
-              <Image
-                src="/ceo1.png"
-                alt="Mr. Manish Singh - CEO & Founder"
-                width={600}
-                height={700}
-                className="w-full h-auto object-cover"
-              />
-            </div>
-            {/* removed decorative corner accent */}
-          </div>
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch relative z-10">
+          {/* Founder Image - Animates from Left */}
+           <div 
+             className={`relative transition-all duration-1000 ease-out transform ${
+               isFounderVisible ? "translate-x-0 opacity-100" : "-translate-x-20 opacity-0"
+             }`}
+           >
+             {/* Decorative background element */}
+             <div className="absolute -inset-4 bg-[#b5245a]/5 rounded-3xl -rotate-2 pointer-events-none" />
+             
+             <div className="relative rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.15)] h-full min-h-[400px] lg:min-h-[500px] border-4 border-white group">
+               <Image
+                 src="/ceo1.png"
+                 alt="Mr. Manish Singh - CEO & Founder"
+                 fill
+                 className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                 sizes="(max-width: 1024px) 100vw, 50vw"
+               />
+               {/* Subtle inner glow/overlay */}
+               <div className="absolute inset-0 ring-1 ring-inset ring-black/5 pointer-events-none" />
+             </div>
+           </div>
 
-          {/* Founder Text */}
-          <div>
+          {/* Founder Text - Animates from Right */}
+          <div 
+            className={`transition-all duration-1000 ease-out delay-200 transform ${
+              isFounderVisible ? "translate-x-0 opacity-100" : "translate-x-20 opacity-0"
+            }`}
+          >
             <p className="text-[#b5245a] italic text-sm mb-2" style={{ fontFamily: "Georgia, serif" }}>
               About Our Founder
             </p>
@@ -221,7 +262,7 @@ export default function AboutPage() {
 
             <Link
               href="/contact"
-              className="inline-block bg-[#1a1a2e] text-white font-bold text-sm px-10 py-4 uppercase tracking-widest hover:bg-[#b5245a] transition-colors"
+              className="inline-block bg-[#1a1a2e] text-white font-bold text-sm px-10 py-4 uppercase tracking-widest hover:bg-[#b5245a] transition-colors shadow-lg"
             >
               CONTACT NOW
             </Link>

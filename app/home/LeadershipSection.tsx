@@ -5,11 +5,11 @@ const leaders = [
     eyebrow: "More About Us",
     heading: "The Mind That Started It All",
     dropCapLetter: "M",
-    dropCapRest: "ANISH SINGH IS THE FOUNDER, MANAGING DIRECTOR AND CEO OF INDUMAA EVOLUTION PVT. LTD.",
+    dropCapRest: "r. MANISH SINGH IS THE FOUNDER, MANAGING DIRECTOR AND CEO OF INDUMAA EVOLUTION PVT. LTD.",
     body: `Manish Singh is the Founder, Managing Director and CEO of Indumaa Evolution Pvt. Ltd. With hands-on experience in real estate construction, sales and consultancy, he leads the company's business strategy, project selection and expansion across India and Dubai. Mr. Singh believes that good real estate advice starts with understanding what the client wants to achieve. Whether a client is buying a residential plot, evaluating a premium property or planning a long-term investment, he looks at the fundamentals that shape its value: location, connectivity, infrastructure development and market demand. Under his leadership, Indumaa Evolution has expanded its advisory work from Delhi NCR to emerging markets such as Dholera, Gujarat, and international opportunities in Dubai. He sets a clear standard for his team: communicate openly, explain each property in its market context and stay accessible to clients throughout the buying process.`,
     name: "Mr. Manish Singh",
     role: "Founder, Managing Director & CEO",
-    avatar: "/image.png",
+    avatar: "/ceo2.png",
     accentSide: "left" as const,
   },
   {
@@ -17,7 +17,7 @@ const leaders = [
     heading: "About the Director",
     dropCapLetter: "M",
     dropCapRest: "",
-    body: `Mr. Yuvraj Singh is the Director of Indumaa Evolution Pvt. Ltd., a rapidly growing real estate organization known for its commitment to quality, transparency, and client satisfaction. With years of experience in the property market, he has built a strong reputation for delivering successful residential and commercial projects while ensuring exceptional value for both homebuyers and investors. Under his leadership, Indumaa Evolution has expanded its footprint across multiple high-potential markets, offering reliable real estate solutions backed by market research, innovative strategies, and a customer-first approach. Yuvraj's deep understanding of buyer needs, investment patterns, and emerging real estate trends enables him to guide clients toward informed and secure property decisions.`,
+    body: `R. Yuvraj Singh is the Director of Indumaa Evolution Pvt. Ltd. a rapidly growing real estate organization known for its commitment to quality, transparency, and client satisfaction. With years of experience in the property market, he has built a strong reputation for delivering successful residential and commercial projects while ensuring exceptional value for both homebuyers and investors. Under his leadership, Indumaa Evolution has expanded its footprint across multiple high-potential markets, offering reliable real estate solutions backed by market research, innovative strategies, and a customer-first approach. Yuvraj's deep understanding of buyer needs, investment patterns, and emerging real estate trends enables him to guide clients toward informed and secure property decisions.`,
     name: "Yuvraj Singh",
     role: "Director",
     avatar: "/own2.jpeg",
@@ -88,7 +88,9 @@ export default function LeadershipSection() {
                       Manish Singh is the Founder, Managing Director and CEO of Indumaa Evolution Pvt. Ltd. With hands-on experience in real estate construction, sales and consultancy, he leads the company&apos;s business strategy, project selection and expansion across <strong className="font-bold text-gray-900">India and Dubai</strong>. Mr. Singh believes that good real estate advice starts with understanding what the client wants to achieve. Whether a client is buying a residential plot, evaluating a premium property or planning a long-term investment, he looks at the fundamentals that shape its value: location, connectivity, infrastructure development and market demand. Under his leadership, Indumaa Evolution has expanded its advisory work from <strong className="font-bold text-gray-900">Delhi NCR</strong> to emerging markets such as <strong className="font-bold text-gray-900">Dholera, Gujarat</strong>, and <strong className="font-bold text-gray-900">international opportunities in Dubai</strong>. He sets a clear standard for his team: communicate openly, explain each property in its market context and stay accessible to clients throughout the buying process.
                     </>
                   ) : (
-                    leader.body
+                    <>
+                      <strong className="font-bold text-gray-900">R. Yuvraj Singh is the Director of Indumaa Evolution Pvt. Ltd.</strong> a rapidly growing real estate organization known for its commitment to quality, transparency, and client satisfaction. With years of experience in the property market, he has built a strong reputation for delivering successful <strong className="font-bold text-gray-900">residential and commercial projects</strong> while ensuring exceptional value for both homebuyers and investors. Under his leadership, Indumaa Evolution has expanded its footprint across multiple high-potential markets, offering reliable real estate solutions backed by <strong className="font-bold text-gray-900">market research, innovative strategies, and a customer-first approach</strong>. Yuvraj&apos;s deep understanding of buyer needs, investment patterns, and emerging real estate trends enables him to guide clients toward informed and secure property decisions.
+                    </>
                   )}
                 </span>
               </div>

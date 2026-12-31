@@ -22,9 +22,9 @@ function useCountUp(target: number, duration: number = 1800, start: boolean = fa
 }
 
 const stats = [
-  { num: 10, suffix: "+", label: "Years Experience" },
-  { num: 500, suffix: "+", label: "Happy Clients" },
-  { num: 50, suffix: "+", label: "Projects Delivered" },
+  { num: 15, suffix: "+", label: "Years Experience" },
+  { num: 1500, suffix: "+", label: "Happy Clients" },
+  { num: 100, suffix: "+", label: "Projects Delivered" },
   { num: 2, suffix: "", label: "Countries: India & Dubai" },
 ];
 

@@ -53,8 +53,9 @@ export default function AboutSection() {
           {/* Stats row */}
           <div className="flex gap-8 mb-8">
             {[
-              { num: "10+", label: "Years Experience" },
-              { num: "500+", label: "Happy Clients" },
+              { num: "15+", label: "Years Experience" },
+              { num: "1500+", label: "Happy Clients" },
+              { num: "100+", label: "Projects Delivered" },
               { num: "2", label: "Countries" },
             ].map((s) => (
               <div key={s.label} className="flex flex-col">

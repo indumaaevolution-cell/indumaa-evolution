@@ -6,8 +6,13 @@ import Image from "next/image";
 const team = [
   {
     name: "Yuvraj Singh",
-    role: "Head Director Sales",
+    role: "Director",
     img: "/IMG_9999.PNG",
+  },
+  {
+    name: "MANOJ CHAUDHHARY",
+    role: "Director Sales",
+    img: "/manoj sir.png",
   },
   {
     name: "Anshika Pandey",

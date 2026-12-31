@@ -151,10 +151,10 @@ export default function Footer() {
           <ul className="space-y-2">
             {helpfulLinks.map((link) => (
               <li key={link.label} className="flex items-center gap-2">
-                <span className="text-[#b5245a] text-xs">&#9654;</span>
+                <span className="text-[#b5245a] text-[10px]">&#9654;</span>
                 <Link
                   href={link.href}
-                  className="text-gray-900 font-bold text-sm hover:text-[#b5245a] transition-colors"
+                  className="text-gray-900 font-bold text-sm hover:text-[#b5245a] transition-colors uppercase tracking-wider"
                 >
                   {link.label}
                 </Link>
