@@ -8,7 +8,7 @@ const projects = [
   {
     id: 1,
     name: "ONE FNG Group 108",
-    location: "Sector 108, Noida, Uttar Pradesh",
+    location: "Plot No.1, Sector 142, Noida, Uttar Pradesh 201305",
     tag: "Commercial",
     img: "/image copy 42.png",
     href: "/projects/noida/commercial",
@@ -40,7 +40,7 @@ const projects = [
   {
     id: 5,
     name: "MVF Plots",
-    location: "Bagpur Khurd, Haryana",
+    location: "Bagpur Solra, District - Palwal, Haryana",
     tag: "Own Project",
     img: "/mvf2.jpeg",
     href: "/projects/own/mvf",
